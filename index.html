@@ -3,12 +3,372 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Zopair — أدوات محلية، دفعة واحدة، بدون اشتراكات</title>
-<meta name="description" content="أدوات رقمية محلية من Zopair تعمل على جهازك، بدون اشتراكات شهرية وبدون رفع بياناتك.">
+<title>أدوات محلية بلا اشتراك — Zopair | ادفع مرة وامتلك للأبد</title>
+<meta name="description" content="أدوات رقمية محلية تعمل على جهازك: سيرة ذاتية متوافقة مع ATS، تحليل أرباح متجرك، ونظام حجز فندقك المباشر. بدون اشتراكات شهرية وبدون رفع بياناتك.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%23065f46'/%3E%3Ctext x='32' y='44' font-family='Arial' font-size='34' font-weight='bold' fill='white' text-anchor='middle'%3EZ%3C/text%3E%3C/svg%3E">
 <link rel="alternate" hreflang="ar" href="https://zopair.pages.dev/">
 <link rel="alternate" hreflang="en" href="https://zopair.pages.dev/en/">
 <link rel="alternate" hreflang="x-default" href="https://zopair.pages.dev/">
+<link rel="canonical" href="https://zopair.pages.dev/">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "Organization",
+   "@id": "https://zopair.pages.dev/#organization",
+   "name": "Zopair",
+   "url": "https://zopair.pages.dev/",
+   "logo": {
+    "@type": "ImageObject",
+    "url": "https://zopair.pages.dev/logo.svg",
+    "width": 512,
+    "height": 512
+   },
+   "email": "zopairaly@gmail.com",
+   "sameAs": [
+    "https://www.linkedin.com/in/aly-zopair-42aab4266/",
+    "https://zopair.gumroad.com/"
+   ]
+  },
+  {
+   "@type": "WebSite",
+   "@id": "https://zopair.pages.dev/#website",
+   "name": "Zopair",
+   "url": "https://zopair.pages.dev/",
+   "inLanguage": "ar",
+   "publisher": {
+    "@id": "https://zopair.pages.dev/#organization"
+   }
+  },
+  {
+   "@type": "Product",
+   "name": "Hotel Direct Booking System – No Monthly Fees",
+   "description": "Turn your hotel website into a direct booking channel.",
+   "image": "https://zopair.pages.dev/images/hotel-direct-booking.webp",
+   "url": "https://zopair.gumroad.com/l/hotel-direct-booking",
+   "brand": {
+    "@type": "Brand",
+    "name": "Zopair"
+   },
+   "offers": {
+    "@type": "Offer",
+    "price": "100",
+    "priceCurrency": "USD",
+    "url": "https://zopair.gumroad.com/l/hotel-direct-booking",
+    "availability": "https://schema.org/InStock"
+   }
+  },
+  {
+   "@type": "Product",
+   "name": "Resume Seeker – Offline Resume Builder, ATS Job Match & Application Tracker",
+   "description": "Build an ATS-ready resume, compare it with a real job posting, find missing skills, prepare a tailored cover letter and track applications — in one offline-first browser tool.",
+   "image": "https://zopair.pages.dev/images/resume-seeker.webp",
+   "url": "https://zopair.gumroad.com/l/resume-seeker",
+   "brand": {
+    "@type": "Brand",
+    "name": "Zopair"
+   },
+   "offers": {
+    "@type": "Offer",
+    "price": "20",
+    "priceCurrency": "USD",
+    "url": "https://zopair.gumroad.com/l/resume-seeker",
+    "availability": "https://schema.org/InStock"
+   }
+  },
+  {
+   "@type": "Product",
+   "name": "Zopair Redact — Offline PII & Sensitive Data Redactor",
+   "description": "Redact common personal and sensitive data from files before sharing them with AI tools, clients or colleagues.",
+   "image": "https://zopair.pages.dev/images/zopair-pii-redactor.webp",
+   "url": "https://zopair.gumroad.com/l/zopair-pii-redactor",
+   "brand": {
+    "@type": "Brand",
+    "name": "Zopair"
+   },
+   "offers": {
+    "@type": "Offer",
+    "price": "39",
+    "priceCurrency": "USD",
+    "url": "https://zopair.gumroad.com/l/zopair-pii-redactor",
+    "availability": "https://schema.org/InStock"
+   }
+  },
+  {
+   "@type": "Product",
+   "name": "Zopair Dupe — CRM Contact & Company Deduplication Tool",
+   "description": "Find likely duplicate contacts and companies in CRM exports, inspect why records matched, and review proposed merged records before updating your CRM.",
+   "image": "https://zopair.pages.dev/images/zopair-crm-dedupe.webp",
+   "url": "https://zopair.gumroad.com/l/zopair-crm-dedupe",
+   "brand": {
+    "@type": "Brand",
+    "name": "Zopair"
+   },
+   "offers": {
+    "@type": "Offer",
+    "price": "39",
+    "priceCurrency": "USD",
+    "url": "https://zopair.gumroad.com/l/zopair-crm-dedupe",
+    "availability": "https://schema.org/InStock"
+   }
+  },
+  {
+   "@type": "Product",
+   "name": "Zopair Vector — Vector Database Capacity & Cost Estimator",
+   "description": "Estimate vector database capacity for RAG and vector search",
+   "image": "https://zopair.pages.dev/images/zopair-vector-db-sizing.webp",
+   "url": "https://zopair.gumroad.com/l/zopair-vector-db-sizing",
+   "brand": {
+    "@type": "Brand",
+    "name": "Zopair"
+   },
+   "offers": {
+    "@type": "Offer",
+    "price": "39",
+    "priceCurrency": "USD",
+    "url": "https://zopair.gumroad.com/l/zopair-vector-db-sizing",
+    "availability": "https://schema.org/InStock"
+   }
+  },
+  {
+   "@type": "Product",
+   "name": "Zopair Exit — Employee Offboarding & Access Revocation Checklist",
+   "description": "Employee and contractor offboarding checklist for IT and HR",
+   "image": "https://zopair.pages.dev/images/zopair-offboarding-checklist.webp",
+   "url": "https://zopair.gumroad.com/l/zopair-offboarding-checklist",
+   "brand": {
+    "@type": "Brand",
+    "name": "Zopair"
+   },
+   "offers": {
+    "@type": "Offer",
+    "price": "39",
+    "priceCurrency": "USD",
+    "url": "https://zopair.gumroad.com/l/zopair-offboarding-checklist",
+    "availability": "https://schema.org/InStock"
+   }
+  },
+  {
+   "@type": "Product",
+   "name": "Zopair Actions — Meeting Notes to Action Items & Follow-Up Tracker",
+   "description": "Turn meeting notes into action items with owners, due dates and status.",
+   "image": "https://zopair.pages.dev/images/zopair-meeting-actions.webp",
+   "url": "https://zopair.gumroad.com/l/zopair-meeting-actions",
+   "brand": {
+    "@type": "Brand",
+    "name": "Zopair"
+   },
+   "offers": {
+    "@type": "Offer",
+    "price": "39",
+    "priceCurrency": "USD",
+    "url": "https://zopair.gumroad.com/l/zopair-meeting-actions",
+    "availability": "https://schema.org/InStock"
+   }
+  },
+  {
+   "@type": "Product",
+   "name": "Zopair Manifest — Kubernetes YAML Security Misconfiguration Linter",
+   "description": "Kubernetes YAML security linter for local manifest reviews.",
+   "image": "https://zopair.pages.dev/images/zopair-k8s-yaml-lint.webp",
+   "url": "https://zopair.gumroad.com/l/zopair-k8s-yaml-lint",
+   "brand": {
+    "@type": "Brand",
+    "name": "Zopair"
+   },
+   "offers": {
+    "@type": "Offer",
+    "price": "39",
+    "priceCurrency": "USD",
+    "url": "https://zopair.gumroad.com/l/zopair-k8s-yaml-lint",
+    "availability": "https://schema.org/InStock"
+   }
+  },
+  {
+   "@type": "Product",
+   "name": "Zopair Idle — Cloud Waste & Idle Resource Cost Finder",
+   "description": "Cloud cost audit from inventory exports: identify potential idle or unattached resources and estimate monthly and annual costs without cloud credentials, agents or account access.",
+   "image": "https://zopair.pages.dev/images/zopair-cloud-waste.webp",
+   "url": "https://zopair.gumroad.com/l/zopair-cloud-waste",
+   "brand": {
+    "@type": "Brand",
+    "name": "Zopair"
+   },
+   "offers": {
+    "@type": "Offer",
+    "price": "39",
+    "priceCurrency": "USD",
+    "url": "https://zopair.gumroad.com/l/zopair-cloud-waste",
+    "availability": "https://schema.org/InStock"
+   }
+  },
+  {
+   "@type": "Product",
+   "name": "Zopair Match — Invoice vs Purchase Order Discrepancy Checker",
+   "description": "Invoice vs purchase order checker for accounts payable and procurement.",
+   "image": "https://zopair.pages.dev/images/zopair-invoice-po-check.webp",
+   "url": "https://zopair.gumroad.com/l/zopair-invoice-po-check",
+   "brand": {
+    "@type": "Brand",
+    "name": "Zopair"
+   },
+   "offers": {
+    "@type": "Offer",
+    "price": "39",
+    "priceCurrency": "USD",
+    "url": "https://zopair.gumroad.com/l/zopair-invoice-po-check",
+    "availability": "https://schema.org/InStock"
+   }
+  },
+  {
+   "@type": "Product",
+   "name": "Zopair Drift — JSON, CSV & SQL Schema Change Detector",
+   "description": "JSON, CSV and SQL schema diff tool.",
+   "image": "https://zopair.pages.dev/images/zopair-schema-drift.webp",
+   "url": "https://zopair.gumroad.com/l/zopair-schema-drift",
+   "brand": {
+    "@type": "Brand",
+    "name": "Zopair"
+   },
+   "offers": {
+    "@type": "Offer",
+    "price": "39",
+    "priceCurrency": "USD",
+    "url": "https://zopair.gumroad.com/l/zopair-schema-drift",
+    "availability": "https://schema.org/InStock"
+   }
+  },
+  {
+   "@type": "Product",
+   "name": "Zopair Sprawl — SaaS Subscription & Duplicate Spend Auditor",
+   "description": "SaaS spend audit from subscription exports",
+   "image": "https://zopair.pages.dev/images/zopair-saas-sprawl-audit.webp",
+   "url": "https://zopair.gumroad.com/l/zopair-saas-sprawl-audit",
+   "brand": {
+    "@type": "Brand",
+    "name": "Zopair"
+   },
+   "offers": {
+    "@type": "Offer",
+    "price": "39",
+    "priceCurrency": "USD",
+    "url": "https://zopair.gumroad.com/l/zopair-saas-sprawl-audit",
+    "availability": "https://schema.org/InStock"
+   }
+  },
+  {
+   "@type": "Product",
+   "name": "AEGIS Evidence — Enterprise Audit & Governance Pack",
+   "description": "The AEGIS evidence lifecycle: cross-file key rotation, RFC 3161 timestamps, auditor handover, retention policy and internal team licence.",
+   "image": "https://zopair.pages.dev/images/aegis-evidence-enterprise.webp",
+   "url": "https://zopair.gumroad.com/l/aegis-evidence-enterprise",
+   "brand": {
+    "@type": "Brand",
+    "name": "Zopair"
+   },
+   "offers": {
+    "@type": "Offer",
+    "price": "39",
+    "priceCurrency": "USD",
+    "url": "https://zopair.gumroad.com/l/aegis-evidence-enterprise",
+    "availability": "https://schema.org/InStock"
+   }
+  },
+  {
+   "@type": "Product",
+   "name": "AEGIS Evidence — Starter Compliance Pack",
+   "description": "Signed, hash-linked AI-agent tool-call receipts with an offline verifier, CI workflow and audit-evidence templates.",
+   "image": "https://zopair.pages.dev/images/aegis-evidence-starter.webp",
+   "url": "https://zopair.gumroad.com/l/aegis-evidence-starter",
+   "brand": {
+    "@type": "Brand",
+    "name": "Zopair"
+   },
+   "offers": {
+    "@type": "Offer",
+    "price": "39",
+    "priceCurrency": "USD",
+    "url": "https://zopair.gumroad.com/l/aegis-evidence-starter",
+    "availability": "https://schema.org/InStock"
+   }
+  },
+  {
+   "@type": "Product",
+   "name": "ZOPAIR Digital Shield — Offline AES-256 File Encryption Tool",
+   "description": "Encrypt files locally with AES-256-GCM and a password-derived key, then save a portable encrypted package.",
+   "image": "https://zopair.pages.dev/images/digital-shield.webp",
+   "url": "https://zopair.gumroad.com/l/digital-shield",
+   "brand": {
+    "@type": "Brand",
+    "name": "Zopair"
+   },
+   "offers": {
+    "@type": "Offer",
+    "price": "39",
+    "priceCurrency": "USD",
+    "url": "https://zopair.gumroad.com/l/digital-shield",
+    "availability": "https://schema.org/InStock"
+   }
+  },
+  {
+   "@type": "Product",
+   "name": "Separate Ledgers — Home Business Budget, Cash Flow & Profit Tracker",
+   "description": "Home business budget and cash-flow tracker that separates household finances from business income, costs and profit.",
+   "image": "https://zopair.pages.dev/images/pufmfd.webp",
+   "url": "https://zopair.gumroad.com/l/pufmfd",
+   "brand": {
+    "@type": "Brand",
+    "name": "Zopair"
+   },
+   "offers": {
+    "@type": "Offer",
+    "price": "39",
+    "priceCurrency": "USD",
+    "url": "https://zopair.gumroad.com/l/pufmfd",
+    "availability": "https://schema.org/InStock"
+   }
+  },
+  {
+   "@type": "Product",
+   "name": "Mizan Sales & Profit Analyzer — Local Excel/CSV Dashboard",
+   "description": "Import your store's Excel or CSV sales export to see net profit, product margins, returns, fees and data-quality issues in a private local dashboard.",
+   "image": "https://zopair.pages.dev/images/mizan-en.webp",
+   "url": "https://zopair.gumroad.com/l/mizan-en",
+   "brand": {
+    "@type": "Brand",
+    "name": "Zopair"
+   },
+   "offers": {
+    "@type": "Offer",
+    "price": "39",
+    "priceCurrency": "USD",
+    "url": "https://zopair.gumroad.com/l/mizan-en",
+    "availability": "https://schema.org/InStock"
+   }
+  },
+  {
+   "@type": "Product",
+   "name": "ميزان Mizan — تحليل أرباح المتاجر والمبيعات من Excel وCSV",
+   "description": "ارفع ملف مبيعات متجرك بصيغة Excel أو CSV واكتشف صافي الربح وربحية كل منتج والمرتجعات والرسوم ومشكلات البيانات",
+   "image": "https://zopair.pages.dev/images/jumwtt.webp",
+   "url": "https://zopair.gumroad.com/l/jumwtt",
+   "brand": {
+    "@type": "Brand",
+    "name": "Zopair"
+   },
+   "offers": {
+    "@type": "Offer",
+    "price": "39",
+    "priceCurrency": "USD",
+    "url": "https://zopair.gumroad.com/l/jumwtt",
+    "availability": "https://schema.org/InStock"
+   }
+  }
+ ]
+}
+</script>
+
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">

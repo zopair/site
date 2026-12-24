@@ -1,0 +1,29 @@
+[
+  {
+    "id": "resume-seeker",
+    "for_who": "For job seekers",
+    "three_points": [
+      "Compare your resume with the real job posting and spot the missing skills",
+      "Create a tailored cover letter for every job",
+      "Track every application in one place — all of it runs on your device"
+    ]
+  },
+  {
+    "id": "mizan-en",
+    "for_who": "For small and mid-sized store owners",
+    "three_points": [
+      "Calculate net profit and per-product profitability automatically",
+      "Spot returns, fees and data-quality problems",
+      "All analysis on your device — no uploads, no subscription"
+    ]
+  },
+  {
+    "id": "hotel-direct-booking",
+    "for_who": "For small hotels and guesthouses",
+    "three_points": [
+      "Receive booking requests directly through WhatsApp",
+      "Manage front-desk records and issue printable vouchers",
+      "One-time payment — no server and no monthly subscription"
+    ]
+  }
+]

@@ -6,7 +6,7 @@
     "price": "100",
     "currency": "USD",
     "url": "https://zopair.gumroad.com/l/hotel-direct-booking",
-    "cover": "https://public-files.gumroad.com/fum9t16yahv7bgyxsfwpi05llylu"
+    "cover": "images/hotel-direct-booking.webp"
   },
   {
     "id": "resume-seeker",
@@ -15,7 +15,7 @@
     "price": "20",
     "currency": "USD",
     "url": "https://zopair.gumroad.com/l/resume-seeker",
-    "cover": "https://public-files.gumroad.com/7x4v9pcfgaj2o8v1g0su9jd8wuhd"
+    "cover": "images/resume-seeker.webp"
   },
   {
     "id": "zopair-pii-redactor",
@@ -24,7 +24,7 @@
     "price": "39",
     "currency": "USD",
     "url": "https://zopair.gumroad.com/l/zopair-pii-redactor",
-    "cover": "https://public-files.gumroad.com/c2qnanjbipa8fcxkxwwsxh5hwqi5"
+    "cover": "images/zopair-pii-redactor.webp"
   },
   {
     "id": "zopair-crm-dedupe",
@@ -33,7 +33,7 @@
     "price": "39",
     "currency": "USD",
     "url": "https://zopair.gumroad.com/l/zopair-crm-dedupe",
-    "cover": "https://public-files.gumroad.com/vibowuq8lyodf9l98ys24zctyth0"
+    "cover": "images/zopair-crm-dedupe.webp"
   },
   {
     "id": "zopair-vector-db-sizing",
@@ -42,7 +42,7 @@
     "price": "39",
     "currency": "USD",
     "url": "https://zopair.gumroad.com/l/zopair-vector-db-sizing",
-    "cover": "https://public-files.gumroad.com/wpf0mvz7akos2ackc6alufejh8dr"
+    "cover": "images/zopair-vector-db-sizing.webp"
   },
   {
     "id": "zopair-offboarding-checklist",
@@ -51,7 +51,7 @@
     "price": "39",
     "currency": "USD",
     "url": "https://zopair.gumroad.com/l/zopair-offboarding-checklist",
-    "cover": "https://public-files.gumroad.com/2j9nkb6hkidcwcucplm3vqvwv1sz"
+    "cover": "images/zopair-offboarding-checklist.webp"
   },
   {
     "id": "zopair-meeting-actions",
@@ -60,7 +60,7 @@
     "price": "39",
     "currency": "USD",
     "url": "https://zopair.gumroad.com/l/zopair-meeting-actions",
-    "cover": "https://public-files.gumroad.com/0qu6rudroqo5n73ytv2o3xhzzi4b"
+    "cover": "images/zopair-meeting-actions.webp"
   },
   {
     "id": "zopair-k8s-yaml-lint",
@@ -69,7 +69,7 @@
     "price": "39",
     "currency": "USD",
     "url": "https://zopair.gumroad.com/l/zopair-k8s-yaml-lint",
-    "cover": "https://public-files.gumroad.com/ghip4t9mi61990jeqtl07iq197mk"
+    "cover": "images/zopair-k8s-yaml-lint.webp"
   },
   {
     "id": "zopair-cloud-waste",
@@ -78,7 +78,7 @@
     "price": "39",
     "currency": "USD",
     "url": "https://zopair.gumroad.com/l/zopair-cloud-waste",
-    "cover": "https://public-files.gumroad.com/lvsfu4suz684hnldoynas7sql7fy"
+    "cover": "images/zopair-cloud-waste.webp"
   },
   {
     "id": "zopair-invoice-po-check",
@@ -87,7 +87,7 @@
     "price": "39",
     "currency": "USD",
     "url": "https://zopair.gumroad.com/l/zopair-invoice-po-check",
-    "cover": "https://public-files.gumroad.com/qmwrzy7ggvdsqil2gy35mt5wgyl2"
+    "cover": "images/zopair-invoice-po-check.webp"
   },
   {
     "id": "zopair-schema-drift",
@@ -96,7 +96,7 @@
     "price": "39",
     "currency": "USD",
     "url": "https://zopair.gumroad.com/l/zopair-schema-drift",
-    "cover": "https://public-files.gumroad.com/zezr3gjk38h3gkvk2uix6vfeik2p"
+    "cover": "images/zopair-schema-drift.webp"
   },
   {
     "id": "zopair-saas-sprawl-audit",
@@ -105,7 +105,7 @@
     "price": "39",
     "currency": "USD",
     "url": "https://zopair.gumroad.com/l/zopair-saas-sprawl-audit",
-    "cover": "https://public-files.gumroad.com/gyiq57jjtwsaas1zyd5xse3n5zzw"
+    "cover": "images/zopair-saas-sprawl-audit.webp"
   },
   {
     "id": "aegis-evidence-enterprise",
@@ -114,7 +114,7 @@
     "price": "39",
     "currency": "USD",
     "url": "https://zopair.gumroad.com/l/aegis-evidence-enterprise",
-    "cover": "https://public-files.gumroad.com/b1ptzus0ume702sfencsxa2gobp8"
+    "cover": "images/aegis-evidence-enterprise.webp"
   },
   {
     "id": "aegis-evidence-starter",
@@ -123,7 +123,7 @@
     "price": "39",
     "currency": "USD",
     "url": "https://zopair.gumroad.com/l/aegis-evidence-starter",
-    "cover": "https://public-files.gumroad.com/dhsb9o099214cdmp87llgi0g4vo4"
+    "cover": "images/aegis-evidence-starter.webp"
   },
   {
     "id": "digital-shield",
@@ -132,7 +132,7 @@
     "price": "39",
     "currency": "USD",
     "url": "https://zopair.gumroad.com/l/digital-shield",
-    "cover": "https://public-files.gumroad.com/wjhxh13teg3po9nxa0rmbsvquc8t"
+    "cover": "images/digital-shield.webp"
   },
   {
     "id": "pufmfd",
@@ -141,7 +141,7 @@
     "price": "39",
     "currency": "USD",
     "url": "https://zopair.gumroad.com/l/pufmfd",
-    "cover": "https://public-files.gumroad.com/2mfqj7zhgcwuv4m6v04jxbaqku7t"
+    "cover": "images/pufmfd.webp"
   },
   {
     "id": "mizan-en",
@@ -150,7 +150,7 @@
     "price": "39",
     "currency": "USD",
     "url": "https://zopair.gumroad.com/l/mizan-en",
-    "cover": "https://public-files.gumroad.com/oj1yhkr3jazfygzclivv70rcnj3n"
+    "cover": "images/mizan-en.webp"
   },
   {
     "id": "jumwtt",
@@ -159,6 +159,6 @@
     "price": "39",
     "currency": "USD",
     "url": "https://zopair.gumroad.com/l/jumwtt",
-    "cover": "https://public-files.gumroad.com/f6z09i32rx0qetbc3y1r6pg33g0c"
+    "cover": "images/jumwtt.webp"
   }
 ]

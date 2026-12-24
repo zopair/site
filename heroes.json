@@ -1,0 +1,44 @@
+[
+  {
+    "id": "resume-seeker",
+    "name_ar": "Resume Seeker — بناء سيرة ذاتية متوافقة مع ATS",
+    "price": 20,
+    "url": "https://zopair.gumroad.com/l/resume-seeker",
+    "cover": "https://public-files.gumroad.com/7x4v9pcfgaj2o8v1g0su9jd8wuhd",
+    "for_who": "للباحثين عن عمل داخل مصر والخليج",
+    "solves": "سيرة ذاتية متوافقة مع ATS + مطابقة مع الوظيفة + متابعة الطلبات — بدون اشتراك",
+    "three_points": [
+      "قارن سيرتك مع الإعلان الحقيقي واكتشف المهارات الناقصة",
+      "أنشئ خطاب تقديم مخصص لكل وظيفة",
+      "تتبّع كل طلب في مكان واحد — كله يعمل على جهازك"
+    ]
+  },
+  {
+    "id": "jumwtt",
+    "name_ar": "ميزان — تحليل أرباح متجرك من Excel وCSV",
+    "price": 39,
+    "url": "https://zopair.gumroad.com/l/jumwtt",
+    "cover": "https://public-files.gumroad.com/f6z09i32rx0qetbc3y1r6pg33g0c",
+    "for_who": "لأصحاب المتاجر الصغيرة والمتوسطة",
+    "solves": "اعرف صافي ربحك وربحية كل منتج من ملف مبيعاتك — بدون رفع بياناتك",
+    "three_points": [
+      "احسب صافي الربح وربحية كل منتج تلقائياً",
+      "اكتشف المرتجعات والرسوم ومشكلات البيانات",
+      "كل التحليل على جهازك — لا رفع ولا اشتراك"
+    ]
+  },
+  {
+    "id": "hotel-direct-booking",
+    "name_ar": "نظام الحجز المباشر للفنادق — بدون رسوم شهرية",
+    "price": 100,
+    "url": "https://zopair.gumroad.com/l/hotel-direct-booking",
+    "cover": "https://public-files.gumroad.com/fum9t16yahv7bgyxsfwpi05llylu",
+    "for_who": "لأصحاب الفنادق الصغيرة والبيوت الريفية",
+    "solves": "حوّل موقع فندقك لقناة حجز مباشر — استقبل الطلبات عبر واتساب وأصدر قسائم الحجز",
+    "three_points": [
+      "استقبل طلبات الحجز مباشرة عبر واتساب",
+      "أدر سجلات الاستقبال وأصدر قسائم قابلة للطباعة",
+      "دفعة واحدة — بدون سيرفر ولا اشتراك شهري"
+    ]
+  }
+]

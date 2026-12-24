@@ -1,0 +1,164 @@
+[
+  {
+    "id": "hotel-direct-booking",
+    "name": "Hotel Direct Booking System – No Monthly Fees",
+    "tagline": "Turn your hotel website into a direct booking channel.",
+    "price": "100",
+    "currency": "USD",
+    "url": "https://zopair.gumroad.com/l/hotel-direct-booking",
+    "cover": "https://public-files.gumroad.com/fum9t16yahv7bgyxsfwpi05llylu"
+  },
+  {
+    "id": "resume-seeker",
+    "name": "Resume Seeker – Offline Resume Builder, ATS Job Match & Application Tracker",
+    "tagline": "Build an ATS-ready resume, compare it with a real job posting, find missing skills, prepare a tailored cover letter and track applications — in one offline-first browser tool.",
+    "price": "20",
+    "currency": "USD",
+    "url": "https://zopair.gumroad.com/l/resume-seeker",
+    "cover": "https://public-files.gumroad.com/7x4v9pcfgaj2o8v1g0su9jd8wuhd"
+  },
+  {
+    "id": "zopair-pii-redactor",
+    "name": "Zopair Redact — Offline PII & Sensitive Data Redactor",
+    "tagline": "Redact common personal and sensitive data from files before sharing them with AI tools, clients or colleagues.",
+    "price": "39",
+    "currency": "USD",
+    "url": "https://zopair.gumroad.com/l/zopair-pii-redactor",
+    "cover": "https://public-files.gumroad.com/c2qnanjbipa8fcxkxwwsxh5hwqi5"
+  },
+  {
+    "id": "zopair-crm-dedupe",
+    "name": "Zopair Dupe — CRM Contact & Company Deduplication Tool",
+    "tagline": "Find likely duplicate contacts and companies in CRM exports, inspect why records matched, and review proposed merged records before updating your CRM.",
+    "price": "39",
+    "currency": "USD",
+    "url": "https://zopair.gumroad.com/l/zopair-crm-dedupe",
+    "cover": "https://public-files.gumroad.com/vibowuq8lyodf9l98ys24zctyth0"
+  },
+  {
+    "id": "zopair-vector-db-sizing",
+    "name": "Zopair Vector — Vector Database Capacity & Cost Estimator",
+    "tagline": "Estimate vector database capacity for RAG and vector search",
+    "price": "39",
+    "currency": "USD",
+    "url": "https://zopair.gumroad.com/l/zopair-vector-db-sizing",
+    "cover": "https://public-files.gumroad.com/wpf0mvz7akos2ackc6alufejh8dr"
+  },
+  {
+    "id": "zopair-offboarding-checklist",
+    "name": "Zopair Exit — Employee Offboarding & Access Revocation Checklist",
+    "tagline": "Employee and contractor offboarding checklist for IT and HR",
+    "price": "39",
+    "currency": "USD",
+    "url": "https://zopair.gumroad.com/l/zopair-offboarding-checklist",
+    "cover": "https://public-files.gumroad.com/2j9nkb6hkidcwcucplm3vqvwv1sz"
+  },
+  {
+    "id": "zopair-meeting-actions",
+    "name": "Zopair Actions — Meeting Notes to Action Items & Follow-Up Tracker",
+    "tagline": "Turn meeting notes into action items with owners, due dates and status.",
+    "price": "39",
+    "currency": "USD",
+    "url": "https://zopair.gumroad.com/l/zopair-meeting-actions",
+    "cover": "https://public-files.gumroad.com/0qu6rudroqo5n73ytv2o3xhzzi4b"
+  },
+  {
+    "id": "zopair-k8s-yaml-lint",
+    "name": "Zopair Manifest — Kubernetes YAML Security Misconfiguration Linter",
+    "tagline": "Kubernetes YAML security linter for local manifest reviews.",
+    "price": "39",
+    "currency": "USD",
+    "url": "https://zopair.gumroad.com/l/zopair-k8s-yaml-lint",
+    "cover": "https://public-files.gumroad.com/ghip4t9mi61990jeqtl07iq197mk"
+  },
+  {
+    "id": "zopair-cloud-waste",
+    "name": "Zopair Idle — Cloud Waste & Idle Resource Cost Finder",
+    "tagline": "Cloud cost audit from inventory exports: identify potential idle or unattached resources and estimate monthly and annual costs without cloud credentials, agents or account access.",
+    "price": "39",
+    "currency": "USD",
+    "url": "https://zopair.gumroad.com/l/zopair-cloud-waste",
+    "cover": "https://public-files.gumroad.com/lvsfu4suz684hnldoynas7sql7fy"
+  },
+  {
+    "id": "zopair-invoice-po-check",
+    "name": "Zopair Match — Invoice vs Purchase Order Discrepancy Checker",
+    "tagline": "Invoice vs purchase order checker for accounts payable and procurement.",
+    "price": "39",
+    "currency": "USD",
+    "url": "https://zopair.gumroad.com/l/zopair-invoice-po-check",
+    "cover": "https://public-files.gumroad.com/qmwrzy7ggvdsqil2gy35mt5wgyl2"
+  },
+  {
+    "id": "zopair-schema-drift",
+    "name": "Zopair Drift — JSON, CSV & SQL Schema Change Detector",
+    "tagline": "JSON, CSV and SQL schema diff tool.",
+    "price": "39",
+    "currency": "USD",
+    "url": "https://zopair.gumroad.com/l/zopair-schema-drift",
+    "cover": "https://public-files.gumroad.com/zezr3gjk38h3gkvk2uix6vfeik2p"
+  },
+  {
+    "id": "zopair-saas-sprawl-audit",
+    "name": "Zopair Sprawl — SaaS Subscription & Duplicate Spend Auditor",
+    "tagline": "SaaS spend audit from subscription exports",
+    "price": "39",
+    "currency": "USD",
+    "url": "https://zopair.gumroad.com/l/zopair-saas-sprawl-audit",
+    "cover": "https://public-files.gumroad.com/gyiq57jjtwsaas1zyd5xse3n5zzw"
+  },
+  {
+    "id": "aegis-evidence-enterprise",
+    "name": "AEGIS Evidence — Enterprise Audit & Governance Pack",
+    "tagline": "The AEGIS evidence lifecycle: cross-file key rotation, RFC 3161 timestamps, auditor handover, retention policy and internal team licence.",
+    "price": "39",
+    "currency": "USD",
+    "url": "https://zopair.gumroad.com/l/aegis-evidence-enterprise",
+    "cover": "https://public-files.gumroad.com/b1ptzus0ume702sfencsxa2gobp8"
+  },
+  {
+    "id": "aegis-evidence-starter",
+    "name": "AEGIS Evidence — Starter Compliance Pack",
+    "tagline": "Signed, hash-linked AI-agent tool-call receipts with an offline verifier, CI workflow and audit-evidence templates.",
+    "price": "39",
+    "currency": "USD",
+    "url": "https://zopair.gumroad.com/l/aegis-evidence-starter",
+    "cover": "https://public-files.gumroad.com/dhsb9o099214cdmp87llgi0g4vo4"
+  },
+  {
+    "id": "digital-shield",
+    "name": "ZOPAIR Digital Shield — Offline AES-256 File Encryption Tool",
+    "tagline": "Encrypt files locally with AES-256-GCM and a password-derived key, then save a portable encrypted package.",
+    "price": "39",
+    "currency": "USD",
+    "url": "https://zopair.gumroad.com/l/digital-shield",
+    "cover": "https://public-files.gumroad.com/wjhxh13teg3po9nxa0rmbsvquc8t"
+  },
+  {
+    "id": "pufmfd",
+    "name": "Separate Ledgers — Home Business Budget, Cash Flow & Profit Tracker",
+    "tagline": "Home business budget and cash-flow tracker that separates household finances from business income, costs and profit.",
+    "price": "39",
+    "currency": "USD",
+    "url": "https://zopair.gumroad.com/l/pufmfd",
+    "cover": "https://public-files.gumroad.com/2mfqj7zhgcwuv4m6v04jxbaqku7t"
+  },
+  {
+    "id": "mizan-en",
+    "name": "Mizan Sales & Profit Analyzer — Local Excel/CSV Dashboard",
+    "tagline": "Import your store's Excel or CSV sales export to see net profit, product margins, returns, fees and data-quality issues in a private local dashboard.",
+    "price": "39",
+    "currency": "USD",
+    "url": "https://zopair.gumroad.com/l/mizan-en",
+    "cover": "https://public-files.gumroad.com/oj1yhkr3jazfygzclivv70rcnj3n"
+  },
+  {
+    "id": "jumwtt",
+    "name": "ميزان Mizan — تحليل أرباح المتاجر والمبيعات من Excel وCSV",
+    "tagline": "ارفع ملف مبيعات متجرك بصيغة Excel أو CSV واكتشف صافي الربح وربحية كل منتج والمرتجعات والرسوم ومشكلات البيانات",
+    "price": "39",
+    "currency": "USD",
+    "url": "https://zopair.gumroad.com/l/jumwtt",
+    "cover": "https://public-files.gumroad.com/f6z09i32rx0qetbc3y1r6pg33g0c"
+  }
+]

@@ -1,0 +1,952 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>فاحص ATS مجاني: افحص سيرتك مقابل إعلان الوظيفة | Zopair</title>
+<meta name="description" content="فاحص مجاني يعمل على جهازك: الصق إعلان الوظيفة ونص سيرتك الذاتية لتعرف ما يقرأه نظام تتبع المتقدمين (ATS) فعلاً من النص، الكلمات المفتاحية، الأقسام، التواريخ، وعلامات تكسر القراءة. بدون تسجيل وبدون رفع ملف.">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://zopair.dpdns.org/ats-checker/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="فاحص ATS مجاني، Zopair">
+<meta property="og:description" content="اعرف ما يقرأه نظام تتبع المتقدمين من سيرتك: كلمات الإعلان، الأقسام، التواريخ، وعلامات تكسر القراءة. مجاني، بلا تسجيل، ويعمل على جهازك.">
+<meta property="og:url" content="https://zopair.dpdns.org/ats-checker/">
+<meta property="og:locale" content="ar_EG">
+<meta property="og:locale:alternate" content="en_US">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%23065f46'/%3E%3Ctext x='32' y='44' font-family='Arial' font-size='34' font-weight='bold' fill='white' text-anchor='middle'%3EZ%3C/text%3E%3C/svg%3E">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "WebApplication",
+   "name": "Free ATS Checker",
+   "alternateName": "فاحص ATS مجاني",
+   "url": "https://zopair.dpdns.org/ats-checker/",
+   "applicationCategory": "BusinessApplication",
+   "operatingSystem": "Any browser",
+   "inLanguage": ["ar", "en"],
+   "isAccessibleForFree": true,
+   "description": "Paste a job ad and your CV text to see what an applicant tracking system can actually read from it: keyword coverage, section headings, dates, contact details, length and text that breaks parsing. Runs entirely in the browser.",
+   "publisher": { "@type": "Organization", "name": "Zopair", "url": "https://zopair.dpdns.org/" },
+   "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
+  },
+  {
+   "@type": "FAQPage",
+   "mainEntity": [
+    {
+     "@type": "Question",
+     "name": "Does this give me an ATS score out of 100?",
+     "acceptedAnswer": { "@type": "Answer", "text": "No. There is no single ATS, and nobody outside a company knows how its system ranks candidates. A number out of 100 would be invented. This page counts things you can check yourself." }
+    },
+    {
+     "@type": "Question",
+     "name": "Is my CV uploaded anywhere?",
+     "acceptedAnswer": { "@type": "Answer", "text": "No. Everything runs in your browser. There is no server, no signup and no request that carries your text." }
+    },
+    {
+     "@type": "Question",
+     "name": "What can it actually check?",
+     "acceptedAnswer": { "@type": "Answer", "text": "Only what is in the text you paste: words shared with the job ad, section headings, contact details, date ranges, length, and characters that usually come from tables, columns, headers or footers." }
+    }
+   ]
+  }
+ ]
+}
+</script>
+<style>
+/* Zopair، free ATS checker. One file, no requests, works offline. */
+*, *::before, *::after { box-sizing: border-box; }
+
+:root {
+  --nav-top: #131921;
+  --nav-mid: #232f3e;
+  --cta: #ffd814;
+  --cta-hover: #f7ca00;
+  --cta-border: #fcd200;
+  --link: #007185;
+  --link-hover: #c7511f;
+  --ink: #0f1111;
+  --muted: #565959;
+  --line: #e7e7e7;
+  --page: #eaeded;
+  --good: #007600;
+  --fix: #b12704;
+  --info: #0f5b78;
+  --radius: 8px;
+}
+
+html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
+
+body {
+  margin: 0;
+  background: var(--page);
+  color: var(--ink);
+  font-family: Tajawal, "Segoe UI", "Noto Kufi Arabic", "Noto Naskh Arabic", Arial, Helvetica, sans-serif;
+  font-size: 15px;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+
+a { color: var(--link); text-decoration: none; }
+a:hover { color: var(--link-hover); text-decoration: underline; }
+h1, h2, h3, p, ul { margin: 0; }
+ul { padding: 0; }
+
+.wrap { max-width: 1000px; margin: 0 auto; padding-inline: 16px; }
+
+/* top bar */
+.top { background: var(--nav-top); color: #fff; }
+.top__inner { display: flex; align-items: center; gap: 10px; min-height: 60px; padding-block: 8px; }
+.brand {
+  display: inline-flex; align-items: center;
+  color: #fff; font-size: 24px; font-weight: 800; letter-spacing: -.4px; line-height: 1;
+  padding: 8px 8px; border: 1px solid transparent; border-radius: 3px; white-space: nowrap;
+}
+.brand:hover { color: #fff; text-decoration: none; border-color: #fff; }
+.brand span { color: #ff9900; }
+.top__tag {
+  font-size: 12px; color: #ddd; border: 1px solid #4a5763; border-radius: 99px;
+  padding: 2px 10px; white-space: nowrap;
+}
+.top__spacer { flex: 1 1 auto; }
+.lang {
+  display: inline-flex; align-items: center; gap: 6px;
+  background: transparent; color: #fff; font: inherit; font-size: 14px;
+  border: 1px solid #6b7784; border-radius: 4px; padding: 6px 12px; cursor: pointer;
+}
+.lang:hover { border-color: #fff; background: #232f3e; }
+
+/* hero */
+.hero { padding-block: 26px 8px; }
+.hero h1 { font-size: 27px; line-height: 1.3; font-weight: 800; letter-spacing: -.2px; }
+.hero p { margin-top: 8px; font-size: 15px; color: #333; max-width: 68ch; }
+.trust { list-style: none; display: flex; flex-wrap: wrap; gap: 6px 16px; margin-top: 12px; font-size: 13px; color: var(--muted); }
+.trust li { display: inline-flex; align-items: center; gap: 6px; }
+.trust svg { color: var(--good); flex: none; }
+
+/* panels */
+.panel { background: #fff; border-radius: var(--radius); padding: 16px; margin-block: 14px; }
+.panel h2 { font-size: 19px; font-weight: 700; }
+
+/* form */
+.cols { display: grid; gap: 14px; }
+.field { display: grid; gap: 6px; }
+.field__head { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; }
+.field label { font-size: 14px; font-weight: 700; }
+.field__count { font-size: 12px; color: var(--muted); }
+textarea {
+  width: 100%; min-height: 190px; resize: vertical;
+  font: inherit; font-size: 14px; line-height: 1.65;
+  padding: 10px 12px; border: 1px solid #c9c9c9; border-radius: 6px;
+  background: #fff; color: var(--ink);
+}
+textarea:focus { outline: 2px solid #ff9900; outline-offset: 1px; border-color: #ff9900; }
+
+.actions { display: flex; align-items: center; flex-wrap: wrap; gap: 10px; margin-top: 14px; }
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+  height: 42px; padding-inline: 26px; border-radius: 21px;
+  border: 1px solid var(--cta-border); background: var(--cta); color: var(--ink);
+  font: inherit; font-size: 15px; font-weight: 700; cursor: pointer;
+}
+.btn:hover { background: var(--cta-hover); }
+.btn--ghost { background: #fff; border-color: #c9c9c9; font-weight: 500; }
+.btn--ghost:hover { background: #f4f4f4; }
+.btn--buy { background: #ffa41c; border-color: #ff8f00; }
+.btn--buy:hover { background: #fa8900; }
+.linkbtn {
+  background: none; border: 0; padding: 6px 2px; font: inherit; font-size: 13.5px;
+  color: var(--link); cursor: pointer; text-decoration: underline;
+}
+.linkbtn:hover { color: var(--link-hover); }
+.hint { font-size: 12.5px; color: var(--muted); margin-inline-start: auto; }
+
+/* results */
+.results { margin-block: 6px; }
+.results__head { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin: 18px 2px 4px; }
+.results__head h2 { font-size: 20px; }
+.results__sum { font-size: 13.5px; color: var(--muted); }
+
+.res {
+  background: #fff; border-radius: var(--radius); padding: 14px 16px;
+  border-inline-start: 4px solid #d5d9d9; margin-block: 10px;
+}
+.res--good { border-inline-start-color: var(--good); }
+.res--fix { border-inline-start-color: var(--fix); }
+.res--info { border-inline-start-color: var(--info); }
+.res__head { display: flex; align-items: center; gap: 9px; }
+.res__icon {
+  flex: none; width: 22px; height: 22px; border-radius: 50%;
+  display: grid; place-items: center; color: #fff; font-size: 13px; font-weight: 700; line-height: 1;
+  background: #d5d9d9;
+}
+.res--good .res__icon { background: var(--good); }
+.res--fix .res__icon { background: var(--fix); }
+.res--info .res__icon { background: var(--info); }
+.res h3 { font-size: 15.5px; font-weight: 700; }
+.res p { font-size: 14px; color: #333; margin-top: 6px; }
+.res p + p { margin-top: 4px; }
+.res .note { font-size: 12.5px; color: var(--muted); }
+
+.bar { height: 8px; background: #e7e7e7; border-radius: 99px; overflow: hidden; margin-top: 10px; }
+.bar > i { display: block; height: 100%; background: var(--good); width: 0; transition: width .35s ease; }
+
+.chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
+.chip {
+  font-size: 13px; padding: 3px 10px; border-radius: 99px;
+  border: 1px solid var(--line); background: #f6f6f6; color: #333;
+  max-width: 100%; overflow-wrap: anywhere;
+}
+.chip--hit { background: #f0f8f0; border-color: #cfe8cf; color: #0b5d0b; }
+.chip--miss { background: #fdf3f2; border-color: #f0cdc7; color: #8a1f11; }
+.chips__label { font-size: 12px; color: var(--muted); margin: 0; }
+.chips__row { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-top: 12px; }
+.chips__row + .chips { margin-top: 6px; }
+.chips__label:first-child { margin-top: 0; }
+
+.mini {
+  display: inline-flex; align-items: center; gap: 6px;
+  background: #fff; border: 1px solid #c9c9c9; border-radius: 4px;
+  font: inherit; font-size: 12.5px; padding: 5px 10px; cursor: pointer; color: var(--ink);
+}
+.mini:hover { background: #f4f4f4; }
+
+.empty { font-size: 14px; color: var(--muted); padding: 6px 2px; }
+
+/* not-checked + cta */
+.notchecked { border: 1px solid #d5d9d9; }
+.notchecked h2 { font-size: 17px; }
+.notchecked ul { list-style: none; display: grid; gap: 8px; margin-top: 10px; }
+.notchecked li { display: flex; gap: 9px; font-size: 13.5px; color: #333; line-height: 1.6; }
+.notchecked li svg { flex: none; margin-top: 3px; color: var(--muted); }
+
+.cta { display: grid; gap: 12px; }
+.cta h2 { font-size: 20px; font-weight: 800; }
+.cta p { font-size: 14.5px; color: #333; max-width: 70ch; }
+.cta__row { display: flex; align-items: center; flex-wrap: wrap; gap: 12px; }
+.cta__note { font-size: 12.5px; color: var(--muted); }
+
+.foot { color: var(--muted); font-size: 13px; padding-block: 22px 30px; }
+.foot__inner { display: flex; flex-wrap: wrap; gap: 8px 16px; align-items: center; justify-content: space-between; }
+
+@media (min-width: 760px) {
+  .cols { grid-template-columns: 1fr 1fr; }
+  .hero { padding-block: 34px 10px; }
+  .hero h1 { font-size: 32px; }
+  .panel { padding: 20px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .bar > i { transition: none; }
+}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap top__inner">
+    <a class="brand" href="/">zopair<span>.</span></a>
+    <span class="top__tag" data-i18n="tag">أداة مجانية</span>
+    <span class="top__spacer"></span>
+    <button class="lang" id="langBtn" type="button" aria-label="Switch language">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.4 2.6 2.4 15.4 0 18M12 3c-2.4 2.6-2.4 15.4 0 18"/></svg>
+      <span id="langBtnText">English</span>
+    </button>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <section class="hero">
+    <h1 data-i18n="h1">فاحص ATS مجاني</h1>
+    <p data-i18n="sub">الصق إعلان الوظيفة ونص سيرتك الذاتية، واعرف ما يقرأه نظام تتبع المتقدمين (ATS) فعلاً من النص، وما يضيع منه.</p>
+    <ul class="trust">
+      <li>
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12.5l5 5 11-11"/></svg>
+        <span data-i18n="t1">يعمل على جهازك</span>
+      </li>
+      <li>
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12.5l5 5 11-11"/></svg>
+        <span data-i18n="t2">بدون تسجيل أو رفع ملف</span>
+      </li>
+      <li>
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12.5l5 5 11-11"/></svg>
+        <span data-i18n="t3">عربي وإنجليزي</span>
+      </li>
+    </ul>
+  </section>
+
+  <section class="panel">
+    <div class="cols">
+      <div class="field">
+        <div class="field__head">
+          <label for="jd" data-i18n="jdLabel">إعلان الوظيفة</label>
+          <span class="field__count" id="jdCount">0</span>
+        </div>
+        <textarea id="jd" spellcheck="false" data-i18n-ph="jdPh" placeholder="الصق وصف الوظيفة كاملاً هنا…"></textarea>
+      </div>
+      <div class="field">
+        <div class="field__head">
+          <label for="cv" data-i18n="cvLabel">نص السيرة الذاتية</label>
+          <span class="field__count" id="cvCount">0</span>
+        </div>
+        <textarea id="cv" spellcheck="false" data-i18n-ph="cvPh" placeholder="انسخ نص سيرتك والصقه هنا. النص فقط، لا ترفع ملفاً…"></textarea>
+      </div>
+    </div>
+    <div class="actions">
+      <button class="btn" id="run" type="button" data-i18n="run">افحص</button>
+      <button class="btn btn--ghost" id="clear" type="button" data-i18n="clear">مسح</button>
+      <button class="linkbtn" id="demo" type="button" data-i18n="demo">جرّب مثالاً</button>
+      <span class="hint" data-i18n="hint">لا يُرسل نصك إلى أي خادم.</span>
+    </div>
+  </section>
+
+  <section class="results" id="results" aria-live="polite"></section>
+
+  <section class="panel notchecked">
+    <h2 data-i18n="notTitle">ما لا يفحصه هذا الفاحص</h2>
+    <ul>
+      <li>
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 8h.01M11 12h1v5h1"/></svg>
+        <span data-i18n="nc1">لا توجد درجة. لا يوجد نظام ATS واحد، ولا أحد خارج الشركة يعرف كيف يرتب نظامها الترشيحات. أي رقم من 100 سيكون تخميناً.</span>
+      </li>
+      <li>
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 8h.01M11 12h1v5h1"/></svg>
+        <span data-i18n="nc2">لا نرى ملفك: الشكل والأعمدة والخطوط والصور وملف PDF المصوّر لا يصل منها شيء إلى هنا. النص الملصوق فقط.</span>
+      </li>
+      <li>
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 8h.01M11 12h1v5h1"/></svg>
+        <span data-i18n="nc3">لا نحكم على مؤهلاتك، ولا نعرف الوظيفة ولا الشركة.</span>
+      </li>
+      <li>
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 8h.01M11 12h1v5h1"/></svg>
+        <span data-i18n="nc4">لا يُخزَّن نصك ولا يُرسل إلى أي مكان. أغلق الصفحة وينتهي كل شيء.</span>
+      </li>
+    </ul>
+  </section>
+
+  <section class="panel cta">
+    <h2 data-i18n="ctaTitle">تطابق كامل، لا مجرد عدّ</h2>
+    <p data-i18n="ctaBody">Resume Seeker يطابق سيرتك مع الإعلان كلمة بكلمة، يبني سيرة بصيغة تقرأها الأنظمة، ويجهّز خطاب التقديم. يعمل على جهازك، دفعة واحدة.</p>
+    <div class="cta__row">
+      <a class="btn btn--buy" href="https://zopair.gumroad.com/l/resume-seeker" target="_blank" rel="noopener" data-i18n="ctaBtn">شوف Resume Seeker، $20</a>
+      <span class="cta__note" data-i18n="ctaNote">دفعة واحدة، بدون اشتراك.</span>
+    </div>
+  </section>
+
+</main>
+
+<footer class="foot">
+  <div class="wrap foot__inner">
+    <span data-i18n="foot1">أداة مجانية من Zopair</span>
+    <span>
+      <a href="mailto:zopairaly@gmail.com" dir="ltr">zopairaly@gmail.com</a>
+      &nbsp;·&nbsp;
+      <a href="/" data-i18n="back">كل الأدوات</a>
+    </span>
+  </div>
+</footer>
+
+<script>
+/* ENGINE-START */
+/* Text analysis. No network, no storage, no score. */
+function atsEngine() {
+  var STOP_EN = ("a an the and or but if then than so as at by for from in into on onto of off out over to up with without within " +
+    "about above after again against all also am is are was were be been being do does did doing done have has had having " +
+    "will would shall should can could may might must need needs our your you yours we they them their he she it its his her " +
+    "i me my us this that these those there here who whom whose which what when where why how not no nor only own same such " +
+    "too very just more most other others some any each both few many much several per via etc eg ie plus " +
+    "including include includes required require requires requirement requirements responsibilities responsibility role roles " +
+    "job jobs position positions candidate candidates applicant applicants company companies team teams " +
+    "able ability strong good great excellent knowledge understanding skill skills experience years year using use used uses " +
+    "work working works role day days time full part new like well help ensure support deliver delivering manage managing " +
+    "must-have preferred plus nice environment opportunity opportunities apply application please looking seeking ideal " +
+    "high low under hiring hire works well team-player " +
+    "minimum maximum at least preferred qualifications qualification description responsibilities tasks duties " +
+    "benefits salary package location remote hybrid onsite office start date apply today join us our team").split(/\s+/);
+
+  var STOP_AR = ("في من علي على الي إلى عن مع هذا هذه ذلك تلك التي الذي الذين اللاتي اللواتي كان كانت يكون تكون تم يتم كما قد لقد او أو " +
+    "و ثم لكن بل لا ما لم لن ان أن إن اذا إذا كل بعض غير بين بعد قبل خلال حسب نحو حول ضد عند لدي لدى حتي حتى منذ اي أي " +
+    "ايضا أيضا كذلك وهو وهي هم هن نحن انت أنت انا أنا له لها لهم به بها منه منها اليه إليه عليه عليها وهذا وذلك " +
+    "التالي التاليه بالاضافه بالإضافة اضافه إضافة يجب ينبغي يمكن القدره القدرة مهارات مهاره مهارة خبره خبرة خبرات " +
+    "سنوات سنه سنة عام اعوام أعوام وظيفه وظيفة الوظيفه الوظيفة وظائف شركه شركة الشركه الشركة فريق الفريق مرشح المرشح " +
+    "متطلبات المتطلبات مسؤوليات المسؤوليات دور الدور عمل العمل يعمل تعمل جيد جيده جيدة ممتاز ممتازه ممتازة قوي قويه قوية " +
+    "معرفه معرفة فهم استخدام باستخدام لديه لديها ضمن وفق وفقا بشكل حيث فيه فيها اكثر أكثر اقل أقل جميع كافه كافة " +
+    "سوف سيكون هناك هنا هو هي هل عليه علي إلي وان وكان ولم فان فإن متاحه متاحة فرصه فرصة فرص الراتب راتب تفاصيل " +
+    "الوصف وصف المهام مهام الشروط شروط المؤهل مؤهل مناسب مناسبه مناسبة خبرتك سيرتك الذاتيه الذاتية " +
+    "مطلوب للعمل دوام بدوام تحت اجاده اجادة عاليه عالية عالي كامل كامله كاملة اضافيه إضافية اساسي أساسي " +
+    "مسئوليات مسئوليه مسئولية بكافه كافه تفاصيل مزايا المزايا مؤهلات عملنا").split(/\s+/);
+
+  var STOP = Object.create(null);
+  STOP_EN.forEach(function (w) { STOP[norm(w)] = 1; });
+  STOP_AR.forEach(function (w) { STOP[norm(w)] = 1; });
+
+  var HEADINGS = {
+    summary: ["summary", "professional summary", "profile", "objective", "about me", "career summary",
+              "ملخص", "ملخص مهني", "نبذة", "نبذه", "الهدف", "هدف وظيفي", "عن نفسي", "نبذة عني"],
+    experience: ["experience", "work experience", "professional experience", "employment", "employment history", "work history",
+                 "الخبرة", "الخبره", "الخبرات", "خبرة", "خبرات", "الخبرة العملية", "الخبره العمليه", "الخبرات العملية", "السيرة العملية"],
+    education: ["education", "education & training", "academic background", "qualifications",
+                "التعليم", "المؤهلات", "مؤهلات", "المؤهلات العلمية", "الدراسة", "الدراسه"],
+    skills: ["skills", "technical skills", "core skills", "key skills", "competencies", "skills & tools",
+             "المهارات", "مهارات", "المهارات التقنية", "المهارات التقنيه", "الكفاءات", "المهارات والأدوات"],
+    projects: ["projects", "selected projects", "personal projects", "portfolio",
+               "المشاريع", "مشاريع", "المشروعات", "مشروعات", "أعمال", "اعمال"],
+    certifications: ["certifications", "certificates", "licenses", "courses", "training",
+                     "الشهادات", "شهادات", "الدورات", "دورات", "التدريب"],
+    languages: ["languages", "language skills", "اللغات", "لغات"]
+  };
+  var CORE = ["summary", "experience", "education", "skills"];
+
+  function fixDigits(s) {
+    return s.replace(/[\u0660-\u0669]/g, function (d) { return String(d.charCodeAt(0) - 0x0660); })
+            .replace(/[\u06F0-\u06F9]/g, function (d) { return String(d.charCodeAt(0) - 0x06F0); });
+  }
+
+  function norm(s) {
+    s = fixDigits(String(s || "")).toLowerCase();
+    s = s.replace(/[\u064B-\u0655\u0670\u0640]/g, "");
+    s = s.replace(/[\u060C\u061B\u061F\u066A-\u066D\u06D4\u00AB\u00BB\u2018\u2019\u201C\u201D]/g, " ");
+    s = s.replace(/[\u0623\u0625\u0622\u0671]/g, "\u0627")
+         .replace(/\u0649/g, "\u064A")
+         .replace(/\u0624/g, "\u0648")
+         .replace(/\u0626/g, "\u064A")
+         .replace(/\u0629/g, "\u0647");
+    return s;
+  }
+
+  var PUNCT = /[\u064B-\u0655\u0670\u0640\u060C\u061B\u061F\u066A-\u066D\u06D4\u00AB\u00BB\u2018\u2019\u201C\u201D]/g;
+
+  function tokenizePairs(s) {
+    var fixed = fixDigits(String(s || "")).toLowerCase().replace(PUNCT, " ");
+    return fixed.split(/[^0-9a-z\u0600-\u06FF]+/).filter(function (t) { return t.length > 0; })
+      .map(function (t) { return { n: norm(t), o: t }; });
+  }
+
+  function tokenize(s) {
+    return tokenizePairs(s).map(function (p) { return p.n; });
+  }
+
+  function words(s) {
+    return String(s || "").trim().split(/\s+/).filter(function (t) { return t.length > 0; }).length;
+  }
+
+  function isArabicToken(t) { return /^[\u0600-\u06FF]/.test(t); }
+
+  function escapeRe(s) { return s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"); }
+
+  function hasKeyword(kw, cvTokens, cvNorm) {
+    if (isArabicToken(kw)) {
+      var base = kw.replace(/^(وال|بال|كال|فال|لل|ال)/, "");
+      if (!base) base = kw;
+      for (var i = 0; i < cvTokens.length; i++) {
+        var t = cvTokens[i];
+        if (t === base) return true;
+        if (t.length > base.length && (t.indexOf(base) === 0 || t.slice(-base.length) === base)) return true;
+      }
+      return false;
+    }
+    return new RegExp("(^|[^a-z0-9])" + escapeRe(kw)).test(cvNorm);
+  }
+
+  function extractKeywords(jd, cvTokens, cvNorm) {
+    var pairs = tokenizePairs(jd), freq = Object.create(null), orig = Object.create(null), i, p;
+    for (i = 0; i < pairs.length; i++) {
+      p = pairs[i];
+      if (p.n.length < 3) continue;
+      if (/^\d+$/.test(p.n)) continue;
+      if (STOP[p.n]) continue;
+      freq[p.n] = (freq[p.n] || 0) + 1;
+      if (!orig[p.n]) orig[p.n] = p.o;
+    }
+    var cands = Object.keys(freq).sort(function (a, b) {
+      if (freq[b] !== freq[a]) return freq[b] - freq[a];
+      return a.length - b.length;
+    });
+    var picked = [], hits = [], misses = [];
+    for (i = 0; i < cands.length && picked.length < 25; i++) {
+      var c = cands[i], redundant = false;
+      for (var q = 0; q < picked.length; q++) {
+        if (picked[q].indexOf(c) !== -1 || c.indexOf(picked[q]) !== -1) { redundant = true; break; }
+      }
+      if (redundant) continue;
+      picked.push(c);
+      (hasKeyword(c, cvTokens, cvNorm) ? hits : misses).push(orig[c] || c);
+    }
+    return { total: picked.length, hits: hits, misses: misses, keys: picked };
+  }
+
+  function findSections(cv) {
+    var lines = String(cv || "").split(/\r?\n/), found = Object.create(null);
+    var keys = Object.keys(HEADINGS);
+    for (var i = 0; i < lines.length; i++) {
+      var raw = lines[i].trim();
+      if (!raw || raw.length > 70) continue;
+      if (/^[-*•▪●·–—+>]/.test(raw)) continue;
+      var clean = norm(raw).replace(/[^0-9a-z\u0600-\u06FF& ]+/g, " ").replace(/\s+/g, " ").trim();
+      if (!clean || clean.length > 55) continue;
+      var bare = clean.replace(/^(ال|و|ب|ل)\s*/, "");
+      for (var k = 0; k < keys.length; k++) {
+        if (found[keys[k]]) continue;
+        var list = HEADINGS[keys[k]];
+        for (var h = 0; h < list.length; h++) {
+          var phrase = norm(list[h]).replace(/^(ال|و|ب|ل)\s*/, "");
+          var rest = bare.slice(phrase.length).trim();
+          if (bare === phrase || (bare.indexOf(phrase + " ") === 0 && rest.split(/\s+/).length <= 2)) { found[keys[k]] = true; break; }
+        }
+      }
+    }
+    var out = { found: [], missing: [] };
+    CORE.forEach(function (k) { (found[k] ? out.found : out.missing).push(k); });
+    ["projects", "certifications", "languages"].forEach(function (k) { if (found[k]) out.found.push(k); });
+    return out;
+  }
+
+  function findContact(cv) {
+    var text = fixDigits(String(cv || ""));
+    var email = /[A-Za-z0-9._%+\-]+@[A-Za-z0-9.\-]+\.[A-Za-z]{2,}/.test(text);
+    var phones = text.match(/\+?[\d][\d\s\-().]{7,}\d/g) || [];
+    var phone = phones.some(function (p) { return (p.replace(/\D/g, "").length >= 8); });
+    var link = /(linkedin\.com\/|github\.com\/|https?:\/\/|www\.)/i.test(text);
+    return { email: email, phone: phone, link: link };
+  }
+
+  function findDates(cv) {
+    var n = norm(cv);
+    var years = n.match(/(?:19|20)\d{2}/g) || [];
+    var ranges = n.match(/(?:19|20)\d{2}\s*(?:-|–|—|to|حتي|الي)\s*(?:(?:19|20)\d{2}|present|current|now|الان|الوقت الحالي)/g) || [];
+    var present = /(present|current|now|الان|الوقت الحالي|حتي الان)/.test(n);
+    var numeric = /(?:0?[1-9]|1[0-2])\s*\/\s*(?:19|20)\d{2}/.test(n);
+    var monthNames = /(jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec|يناير|فبراير|مارس|ابريل|أبريل|مايو|يونيو|يوليو|اغسطس|أغسطس|سبتمبر|اكتوبر|أكتوبر|نوفمبر|ديسمبر)/.test(n);
+    return {
+      years: years.length,
+      uniqueYears: Object.keys(years.reduce(function (a, y) { a[y] = 1; return a; }, Object.create(null))).length,
+      ranges: ranges.length,
+      present: present,
+      mixed: numeric && monthNames
+    };
+  }
+
+  function findHazards(cv) {
+    var text = String(cv || ""), out = {};
+    out.tabs = (text.match(/\t/g) || []).length;
+    out.spaces = (text.match(/\S[ ]{3,}\S/g) || []).length;
+    var pipeLines = text.split(/\r?\n/).filter(function (l) { return (l.match(/\|/g) || []).length >= 2; });
+    var maxPipes = pipeLines.reduce(function (m, l) { return Math.max(m, (l.match(/\|/g) || []).length); }, 0);
+    out.pipes = (pipeLines.length >= 2) ? pipeLines.length : (maxPipes >= 3 ? 1 : 0);
+    out.glyphs = (text.match(/[▪●◆➢★○◾►▶✓✔❖■□◦‣⁃∙❱❯]/g) || []).length;
+    out.weirdspace = (text.match(/[\u00A0\u200B\u200E\u200F\u00AD\uFEFF]/g) || []).length;
+    out.longlines = text.split(/\r?\n/).filter(function (l) { return l.length > 180; }).length;
+    var counts = Object.create(null), lines = text.split(/\r?\n/);
+    lines.forEach(function (l) {
+      var t = l.trim();
+      if (t.length >= 2 && t.length <= 80) counts[t] = (counts[t] || 0) + 1;
+    });
+    out.repeated = Object.keys(counts).filter(function (k) { return counts[k] >= 3; }).length;
+    out.pagefooter = /(page\s*\d+\s*(of|\/)\s*\d+)|(صفحه\s*\d+\s*(من|\/)\s*\d+)/.test(norm(text)) ? 1 : 0;
+    return out;
+  }
+
+  function findTitle(jd, cvTokens, cvNorm) {
+    var lines = String(jd || "").split(/\r?\n/).map(function (l) { return l.trim(); }).filter(Boolean);
+    var i, pass, line, toks;
+    for (pass = 0; pass < 2; pass++) {
+      for (i = 0; i < lines.length; i++) {
+        line = lines[i].replace(/[\s.:;،؛\-–—]+$/, "");
+        if (line.length < 4 || line.length > 80) continue;
+        if (pass === 0 && /^(we are|we're|looking for|مطلوب|نبحث عن|نطلب)/i.test(line)) continue;
+        var w = line.split(/\s+/);
+        if (w.length < 1 || w.length > 9) continue;
+        toks = tokenize(line).filter(function (t) { return t.length >= 3 && !STOP[t] && !/^\d+$/.test(t); });
+        if (!toks.length) continue;
+        var hit = toks.filter(function (t) { return hasKeyword(t, cvTokens, cvNorm); }).length;
+        return { text: line, hit: hit, total: toks.length };
+      }
+    }
+    return null;
+  }
+
+  return function analyze(jd, cv) {
+    var cvTokens = tokenize(cv);
+    var cvNorm = " " + cvTokens.join(" ") + " ";
+    var jdWords = words(jd), cvWords = words(cv);
+    return {
+      jdWords: jdWords,
+      cvWords: cvWords,
+      pages: cvWords ? Math.max(1, Math.round(cvWords / 500)) : 0,
+      tooShort: cvWords > 0 && cvWords < 100,
+      keywords: extractKeywords(jd, cvTokens, cvNorm),
+      sections: findSections(cv),
+      contact: findContact(cv),
+      dates: findDates(cv),
+      hazards: findHazards(cv),
+      title: findTitle(jd, cvTokens, cvNorm)
+    };
+  };
+}
+/* ENGINE-END */
+
+(function () {
+  "use strict";
+  var analyze = atsEngine();
+
+  var T = {
+    ar: {
+      tag: "أداة مجانية",
+      h1: "فاحص ATS مجاني",
+      sub: "الصق إعلان الوظيفة ونص سيرتك الذاتية، واعرف ما يقرأه نظام تتبع المتقدمين (ATS) فعلاً من النص، وما يضيع منه.",
+      t1: "يعمل على جهازك", t2: "بدون تسجيل أو رفع ملف", t3: "عربي وإنجليزي",
+      jdLabel: "إعلان الوظيفة", jdPh: "الصق وصف الوظيفة كاملاً هنا…",
+      cvLabel: "نص السيرة الذاتية", cvPh: "انسخ نص سيرتك والصقه هنا. النص فقط، لا ترفع ملفاً…",
+      words: "كلمة",
+      run: "افحص", clear: "مسح", demo: "جرّب مثالاً",
+      hint: "لا يُرسل نصك إلى أي خادم.",
+      needBoth: "الصق الإعلان والسيرة معاً لبدء الفحص.",
+      resTitle: "النتيجة",
+      sumFixes: "نقاط تحتاج تعديلاً: ",
+      sumClean: "لا شيء مقلق في النص الملصوق.",
+      kTitle: "تغطية كلمات الإعلان",
+      kBody: "أكثر {total} كلمة تكراراً في الإعلان: وُجدت {hit} منها في سيرتك.",
+      kNote: "هذا عدّ مباشر للكلمات، وليس درجة. لا نعرف كيف يرتب أي نظام ترشيحك. ضع الكلمات الناقصة داخل وصف عملك، لا في قائمة منفصلة.",
+      kHit: "موجودة", kMiss: "ناقصة", kCopy: "انسخ الناقص", kCopied: "تم النسخ",
+      kNone: "الإعلان قصير جداً لاستخراج كلمات مفتاحية منه.",
+      sTitle: "العناوين والأقسام",
+      sGood: "الأقسام الأساسية كلها موجودة: {list}.",
+      sMissing: "ناقص: {list}. معظم الأنظمة تقرأ هذه العناوين لتضع كل معلومة في مكانها.",
+      sExtra: "أقسام إضافية موجودة: {list}.",
+      sec: { summary: "الملخص", experience: "الخبرة", education: "التعليم", skills: "المهارات", projects: "المشاريع", certifications: "الشهادات", languages: "اللغات" },
+      cTitle: "بيانات التواصل",
+      cGood: "البريد والهاتف ورابط الحساب موجودة.",
+      cMissing: "ناقص: {list}. ضع البريد والهاتف أعلى الصفحة كنص عادي، لا داخل صورة أو رأس صفحة.",
+      cEmail: "البريد الإلكتروني", cPhone: "رقم الهاتف", cLink: "رابط LinkedIn أو موقع",
+      dTitle: "التواريخ",
+      dNone: "لا توجد سنوات في النص. الخبرة تُحسب من التواريخ، وبدونها يقرأ النظام خبرة صفر.",
+      dNoRanges: "لا توجد فترات عمل واضحة مثل (2019 - 2022). اكتب تاريخ البداية والنهاية لكل وظيفة.",
+      dGood: "فترات عمل واضحة: {ranges}. سنوات مذكورة: {years}.",
+      dMixed: "أكثر من صيغة تاريخ في النص (10/2021 ومارس 2021). اختر صيغة واحدة.",
+      lTitle: "الطول",
+      lBody: "{n} كلمة ≈ {p} {pages} (بمعدل 500 كلمة للصفحة).",
+      lShort: "أقصر من المتوقع. إن كانت لديك خبرة، أضف إنجازات بأرقام.",
+      lLong: "أطول من صفحتين. اختصر إلى صفحة أو صفحتين إلا إذا كانت خبرتك أكاديمية.",
+      lOk: "طول مناسب.",
+      hTitle: "علامات قد تكسر القراءة",
+      hNone: "لا توجد جداول أو أعمدة أو رموز غريبة في النص الملصوق.",
+      hIntro: "وُجد في النص:",
+      hz: {
+        tabs: "حروف جدولة (Tab): {n}، عادةً من جدول أو أعمدة.",
+        spaces: "مسافات متعددة بين الكلمات: {n}، أثر أعمدة.",
+        pipes: "أسطر فيها فواصل جدول: {n}.",
+        glyphs: "رموز نقطية غير قياسية: {n}. استخدم شرطة عادية.",
+        repeated: "أسطر مكررة (رأس أو تذييل صفحة): {n}.",
+        pagefooter: "ترقيم صفحات داخل النص.",
+        longlines: "أسطر طويلة جداً: {n}، غالباً عمودان التصقا.",
+        weirdspace: "مسافات غير مرئية: {n}."
+      },
+      tTitle: "عنوان الوظيفة",
+      tBody: "عنوان الإعلان: «{t}». من كلماته، {hit} من {total} موجودة في سيرتك.",
+      notTitle: "ما لا يفحصه هذا الفاحص",
+      nc1: "لا توجد درجة. لا يوجد نظام ATS واحد، ولا أحد خارج الشركة يعرف كيف يرتب نظامها الترشيحات. أي رقم من 100 سيكون تخميناً.",
+      nc2: "لا نرى ملفك: الشكل والأعمدة والخطوط والصور وملف PDF المصوّر لا يصل منها شيء إلى هنا. النص الملصوق فقط.",
+      nc3: "لا نحكم على مؤهلاتك، ولا نعرف الوظيفة ولا الشركة.",
+      nc4: "لا يُخزَّن نصك ولا يُرسل إلى أي مكان. أغلق الصفحة وينتهي كل شيء.",
+      ctaTitle: "تطابق كامل، لا مجرد عدّ",
+      ctaBody: "Resume Seeker يطابق سيرتك مع الإعلان كلمة بكلمة، يبني سيرة بصيغة تقرأها الأنظمة، ويجهّز خطاب التقديم. يعمل على جهازك، دفعة واحدة.",
+      ctaBtn: "شوف Resume Seeker، $20",
+      ctaNote: "دفعة واحدة، بدون اشتراك.",
+      foot1: "أداة مجانية من Zopair",
+      back: "كل الأدوات",
+      langBtn: "English",
+      demoJd: "مطلوب محاسب للعمل بدوام كامل.\nالمسؤوليات: إعداد القوائم المالية الشهرية، تسوية الحسابات البنكية، متابعة الفواتير والتحصيل، إعداد الإقرارات الضريبية، المشاركة في المراجعة السنوية.\nالمتطلبات: خبرة 3 سنوات في المحاسبة، إجادة Excel، خبرة في برامج المحاسبة، دقة عالية، القدرة على العمل تحت ضغط.",
+      demoCv: "أحمد سامي\nمحاسب أول\nahmed@example.com | 0100 000 0000 | linkedin.com/in/example\n\nالملخص\nمحاسب بخبرة 6 سنوات في الشركات الصغيرة والمتوسطة، متخصص في إعداد القوائم المالية الشهرية وتسوية الحسابات البنكية وإعداد تقارير الإدارة، وأعمل على Excel بشكل يومي.\n\nالخبرة العملية\nمحاسب أول - شركة النور للتجارة\n2021 - 2023\n- إعداد القوائم المالية الشهرية وتسليمها في موعدها كل شهر\n- تسوية الحسابات البنكية لثلاثة حسابات\n- متابعة الفواتير مع الموردين ومواعيد السداد\n- إعداد تقارير الإدارة الشهرية على Excel\n\nمحاسب - مكتب الأمانة للمحاسبة\n2019 - 2021\n- مسك دفاتر عشرة عملاء\n- إعداد الإقرارات الضريبية الشهرية\n- مراجعة الحسابات قبل تسليمها للعميل\n- تدريب محاسب جديد على برامج المحاسبة\n\nالتعليم\nبكالوريوس تجارة - جامعة القاهرة\n2015 - 2019\n\nالمهارات\nExcel، برامج المحاسبة، إعداد التقارير، العمل تحت ضغط، دقة عالية"
+    },
+    en: {
+      tag: "Free tool",
+      h1: "Free ATS checker",
+      sub: "Paste a job ad and your CV text to see what an applicant tracking system can actually read from it, and what gets lost.",
+      t1: "Runs on your device", t2: "No signup, no upload", t3: "Arabic and English",
+      jdLabel: "Job ad", jdPh: "Paste the full job description here…",
+      cvLabel: "CV text", cvPh: "Copy your CV text and paste it here. Text only, no file upload…",
+      words: "words",
+      run: "Check", clear: "Clear", demo: "Try an example",
+      hint: "Your text is never sent anywhere.",
+      needBoth: "Paste both the ad and your CV to start.",
+      resTitle: "Result",
+      sumFixes: "Points to fix: ",
+      sumClean: "Nothing worrying in the pasted text.",
+      kTitle: "Ad keyword coverage",
+      kBody: "Of the {total} most repeated words in the ad, {hit} appear in your CV.",
+      kNote: "This is a direct word count, not a score. We do not know how any system ranks you. Use the missing words inside real work descriptions, not as a separate list.",
+      kHit: "found", kMiss: "missing", kCopy: "Copy the missing ones", kCopied: "Copied",
+      kNone: "The ad is too short to pull keywords from.",
+      sTitle: "Headings and sections",
+      sGood: "All the core sections are there: {list}.",
+      sMissing: "Missing: {list}. Most systems read these headings to place each detail.",
+      sExtra: "Extra sections found: {list}.",
+      sec: { summary: "Summary", experience: "Experience", education: "Education", skills: "Skills", projects: "Projects", certifications: "Certifications", languages: "Languages" },
+      cTitle: "Contact details",
+      cGood: "Email, phone and a profile link are all there.",
+      cMissing: "Missing: {list}. Put the email and phone at the top as plain text, not inside an image or header.",
+      cEmail: "email", cPhone: "phone number", cLink: "LinkedIn or site link",
+      dTitle: "Dates",
+      dNone: "No years found. Experience is counted from dates, and without them a system reads zero.",
+      dNoRanges: "No clear work periods such as (2019 - 2022). Give a start and end date for each role.",
+      dGood: "Clear work periods: {ranges}. Years mentioned: {years}.",
+      dMixed: "More than one date format in the text (10/2021 and Mar 2021). Pick one.",
+      lTitle: "Length",
+      lBody: "{n} words ≈ {p} {pages} at about 500 words a page.",
+      lShort: "Shorter than expected. If you have the experience, add achievements with numbers.",
+      lLong: "Longer than two pages. Trim to one or two unless your background is academic.",
+      lOk: "A reasonable length.",
+      hTitle: "Things that break parsing",
+      hNone: "No tables, columns or odd symbols in the pasted text.",
+      hIntro: "Found in the text:",
+      hz: {
+        tabs: "Tab characters: {n}, usually from a table or columns.",
+        spaces: "Runs of multiple spaces: {n}, a trace of columns.",
+        pipes: "Lines with table dividers: {n}.",
+        glyphs: "Non-standard bullet symbols: {n}. Use a plain dash.",
+        repeated: "Repeated lines (page header or footer): {n}.",
+        pagefooter: "Page numbers inside the text.",
+        longlines: "Very long lines: {n}, often two columns run together.",
+        weirdspace: "Invisible spaces: {n}."
+      },
+      tTitle: "Job title",
+      tBody: "The ad's title line: \"{t}\". Of its words, {hit} of {total} are in your CV.",
+      notTitle: "What this checker does not do",
+      nc1: "There is no score. There is no single ATS, and nobody outside a company knows how its system ranks candidates. A number out of 100 would be a guess.",
+      nc2: "It cannot see your file. Layout, columns, fonts, images or a scanned PDF never reach this page. Only the text you paste does.",
+      nc3: "It does not judge your qualifications, and knows nothing about the job or the company.",
+      nc4: "Your text is not stored and not sent anywhere. Close the page and it is gone.",
+      ctaTitle: "A full match, not just a word count",
+      ctaBody: "Resume Seeker matches your CV against the ad word by word, builds a resume in a format systems can read, and prepares the cover letter. Runs on your device, one payment.",
+      ctaBtn: "See Resume Seeker، $20",
+      ctaNote: "One payment, no subscription.",
+      foot1: "A free tool from Zopair",
+      back: "All tools",
+      langBtn: "العربية",
+      demoJd: "We are hiring a full-time accountant.\nResponsibilities: prepare monthly financial statements, reconcile bank accounts, follow up invoices and collections, prepare tax filings, support the annual audit.\nRequirements: 3 years of accounting experience, strong Excel, accounting software, high attention to detail, works well under pressure.",
+      demoCv: "Ahmed Sami\nSenior Accountant\nahmed@example.com | +20 100 000 0000 | linkedin.com/in/example\n\nSummary\nAccountant with 6 years of experience in small and medium businesses, focused on monthly financial statements, bank reconciliation and management reporting.\n\nWork Experience\nSenior Accountant - Al Noor Trading\n2021 - 2023\n- Prepared monthly financial statements on time every month\n- Reconciled three bank accounts\n- Followed up invoices with suppliers\n- Built the monthly management report in Excel\n\nAccountant - Al Amana Accounting Office\n2019 - 2021\n- Kept the books for ten clients\n- Prepared monthly tax filings\n- Reviewed accounts before handover\n\nEducation\nBSc Commerce - Cairo University\n2015 - 2019\n\nSkills\nExcel, accounting software, reporting, works well under pressure"
+    }
+  };
+
+  var lang = "ar";
+  var last = null;
+
+  var $ = function (id) { return document.getElementById(id); };
+  var jdEl = $("jd"), cvEl = $("cv"), resultsEl = $("results");
+
+  function t(key) { return T[lang][key]; }
+
+  function fmt(str, map) {
+    return str.replace(/\{(\w+)\}/g, function (m, k) { return (map && map[k] != null) ? map[k] : m; });
+  }
+
+  function wordCountLabel(n) {
+    return String(n) + " " + t("words");
+  }
+
+  function joinList(arr) {
+    return arr.join(lang === "ar" ? "، " : ", ");
+  }
+
+  function setTexts() {
+    document.documentElement.lang = lang;
+    document.documentElement.dir = (lang === "ar") ? "rtl" : "ltr";
+    document.title = (lang === "ar")
+      ? "فاحص ATS مجاني: افحص سيرتك مقابل إعلان الوظيفة | Zopair"
+      : "Free ATS checker: test your CV against a job ad | Zopair";
+    var nodes = document.querySelectorAll("[data-i18n]");
+    for (var i = 0; i < nodes.length; i++) {
+      var k = nodes[i].getAttribute("data-i18n");
+      if (T[lang][k] != null) nodes[i].textContent = T[lang][k];
+    }
+    var phs = document.querySelectorAll("[data-i18n-ph]");
+    for (var j = 0; j < phs.length; j++) {
+      var pk = phs[j].getAttribute("data-i18n-ph");
+      if (T[lang][pk] != null) phs[j].setAttribute("placeholder", T[lang][pk]);
+    }
+    $("langBtnText").textContent = t("langBtn");
+    $("langBtn").setAttribute("aria-label", lang === "ar" ? "Switch to English" : "التبديل إلى العربية");
+    updateCounts();
+    if (last) render(last);
+  }
+
+  function updateCounts() {
+    var n1 = (jdEl.value.trim().match(/\S+/g) || []).length;
+    var n2 = (cvEl.value.trim().match(/\S+/g) || []).length;
+    $("jdCount").textContent = wordCountLabel(n1);
+    $("cvCount").textContent = wordCountLabel(n2);
+  }
+
+  function esc(s) {
+    return String(s).replace(/[&<>"']/g, function (c) {
+      return ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c];
+    });
+  }
+
+  function card(status, title, bodyHtml) {
+    var icon = status === "good" ? "✓" : (status === "fix" ? "!" : "i");
+    return '<article class="res res--' + status + '">' +
+      '<div class="res__head"><span class="res__icon" aria-hidden="true">' + icon + '</span>' +
+      '<h3>' + esc(title) + '</h3></div>' + bodyHtml + '</article>';
+  }
+
+  function render(r) {
+    var out = [], fixes = 0;
+
+    // keywords
+    var kw = r.keywords;
+    if (!kw.total) {
+      out.push(card("info", t("kTitle"), '<p>' + esc(t("kNone")) + '</p>'));
+    } else {
+      var pct = Math.round((kw.hits.length / kw.total) * 100);
+      var body = '<p>' + esc(fmt(t("kBody"), { total: kw.total, hit: kw.hits.length })) + '</p>' +
+        '<div class="bar" role="img" aria-label="' + pct + '%"><i style="width:' + pct + '%"></i></div>';
+      if (kw.misses.length) {
+        body += '<div class="chips__row"><p class="chips__label">' + esc(t("kMiss")) + '</p>' +
+          '<button class="mini" type="button" id="copyMiss">' + esc(t("kCopy")) + '</button></div>' +
+          '<div class="chips">' +
+          kw.misses.map(function (k) { return '<span class="chip chip--miss">' + esc(k) + '</span>'; }).join("") + '</div>';
+      }
+      if (kw.hits.length) {
+        body += '<p class="chips__label">' + esc(t("kHit")) + '</p><div class="chips">' +
+          kw.hits.map(function (k) { return '<span class="chip chip--hit">' + esc(k) + '</span>'; }).join("") + '</div>';
+      }
+      body += '<p class="note">' + esc(t("kNote")) + '</p>';
+      out.push(card(kw.misses.length ? "fix" : "good", t("kTitle"), body));
+      if (kw.misses.length) fixes++;
+    }
+
+    // sections
+    var sec = r.sections;
+    var names = sec.found.concat(sec.missing).map(function (k) { return t("sec")[k] || k; });
+    if (sec.missing.length) {
+      fixes++;
+      out.push(card("fix", t("sTitle"),
+        '<p>' + esc(fmt(t("sMissing"), { list: joinList(sec.missing.map(function (k) { return t("sec")[k] || k; })) })) + '</p>' +
+        (sec.found.length ? '<p class="note">' + esc(fmt(t("sExtra"), { list: joinList(sec.found.map(function (k) { return t("sec")[k] || k; })) })) + '</p>' : '')));
+    } else {
+      out.push(card("good", t("sTitle"),
+        '<p>' + esc(fmt(t("sGood"), { list: joinList(sec.found.map(function (k) { return t("sec")[k] || k; })) })) + '</p>'));
+    }
+    void names;
+
+    // contact
+    var c = r.contact, missingC = [];
+    if (!c.email) missingC.push(t("cEmail"));
+    if (!c.phone) missingC.push(t("cPhone"));
+    if (!c.link) missingC.push(t("cLink"));
+    if (missingC.length) {
+      fixes++;
+      out.push(card("fix", t("cTitle"), '<p>' + esc(fmt(t("cMissing"), { list: joinList(missingC) })) + '</p>'));
+    } else {
+      out.push(card("good", t("cTitle"), '<p>' + esc(t("cGood")) + '</p>'));
+    }
+
+    // dates
+    var d = r.dates, dBody = "";
+    if (!d.years) {
+      fixes++;
+      out.push(card("fix", t("dTitle"), '<p>' + esc(t("dNone")) + '</p>'));
+    } else if (!d.ranges) {
+      fixes++;
+      out.push(card("fix", t("dTitle"), '<p>' + esc(t("dNoRanges")) + '</p>'));
+    } else {
+      dBody = '<p>' + esc(fmt(t("dGood"), { ranges: d.ranges, years: d.uniqueYears })) + '</p>';
+      if (d.mixed) { dBody += '<p class="note">' + esc(t("dMixed")) + '</p>'; fixes++; }
+      out.push(card(d.mixed ? "fix" : "good", t("dTitle"), dBody));
+    }
+
+    // length
+    var lenStatus = "good", lenBody = '<p>' + esc(fmt(t("lBody"), { n: r.cvWords, p: r.pages, pages: (lang === "ar" ? "صفحة" : (r.pages > 1 ? "pages" : "page")) })) + '</p>';
+    if (r.tooShort) { lenStatus = "fix"; lenBody += '<p>' + esc(t("lShort")) + '</p>'; fixes++; }
+    else if (r.cvWords > 1100) { lenStatus = "fix"; lenBody += '<p>' + esc(t("lLong")) + '</p>'; fixes++; }
+    else { lenBody += '<p class="note">' + esc(t("lOk")) + '</p>'; }
+    out.push(card(lenStatus, t("lTitle"), lenBody));
+
+    // hazards
+    var hz = r.hazards, hzRows = [], hzKeys = ["tabs", "spaces", "pipes", "glyphs", "repeated", "pagefooter", "longlines", "weirdspace"];
+    hzKeys.forEach(function (k) {
+      if (hz[k]) hzRows.push("<li>" + esc(fmt(t("hz")[k], { n: hz[k] })) + "</li>");
+    });
+    if (hzRows.length) {
+      fixes++;
+      out.push(card("fix", t("hTitle"),
+        '<p>' + esc(t("hIntro")) + '</p><ul style="list-style:none;display:grid;gap:5px;margin-top:8px;font-size:13.5px">' +
+        hzRows.join("") + '</ul>'));
+    } else {
+      out.push(card("good", t("hTitle"), '<p>' + esc(t("hNone")) + '</p>'));
+    }
+
+    // title line
+    if (r.title && r.title.total) {
+      out.push(card("info", t("tTitle"),
+        '<p>' + esc(fmt(t("tBody"), { t: r.title.text, hit: r.title.hit, total: r.title.total })) + '</p>'));
+    }
+
+    var sum = fixes ? t("sumFixes") + fixes : t("sumClean");
+    resultsEl.innerHTML =
+      '<div class="results__head"><h2>' + esc(t("resTitle")) + '</h2>' +
+      '<span class="results__sum">' + esc(sum) + '</span></div>' + out.join("");
+    resultsEl.classList.add("on");
+
+    var copyBtn = $("copyMiss");
+    if (copyBtn) {
+      copyBtn.addEventListener("click", function () {
+        var text = r.keywords.misses.join(", ");
+        var done = function () { copyBtn.textContent = t("kCopied"); };
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).then(done, fallbackCopy);
+        } else { fallbackCopy(); }
+        function fallbackCopy() {
+          var ta = document.createElement("textarea");
+          ta.value = text; ta.setAttribute("readonly", "");
+          ta.style.position = "fixed"; ta.style.opacity = "0";
+          document.body.appendChild(ta); ta.select();
+          try { document.execCommand("copy"); done(); } catch (e) { /* ignore */ }
+          document.body.removeChild(ta);
+        }
+      });
+    }
+  }
+
+  function run() {
+    var jd = jdEl.value, cv = cvEl.value;
+    if (!jd.trim() || !cv.trim()) {
+      resultsEl.innerHTML = '<p class="empty">' + esc(t("needBoth")) + '</p>';
+      resultsEl.classList.add("on");
+      last = null;
+      return;
+    }
+    last = analyze(jd, cv);
+    render(last);
+    var top = resultsEl.getBoundingClientRect().top + window.pageYOffset - 12;
+    if (resultsEl.getBoundingClientRect().top > window.innerHeight - 120) {
+      window.scrollTo({ top: top, behavior: "smooth" });
+    }
+  }
+
+  jdEl.addEventListener("input", updateCounts);
+  cvEl.addEventListener("input", updateCounts);
+  $("run").addEventListener("click", run);
+  $("clear").addEventListener("click", function () {
+    jdEl.value = ""; cvEl.value = ""; last = null;
+    resultsEl.innerHTML = ""; resultsEl.classList.remove("on");
+    updateCounts(); jdEl.focus();
+  });
+  $("demo").addEventListener("click", function () {
+    jdEl.value = t("demoJd"); cvEl.value = t("demoCv");
+    updateCounts(); run();
+  });
+  $("langBtn").addEventListener("click", function () {
+    lang = (lang === "ar") ? "en" : "ar";
+    setTexts();
+  });
+
+  setTexts();
+})();
+</script>
+</body>
+</html>

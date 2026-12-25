@@ -368,233 +368,306 @@
  ]
 }
 </script>
-
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700;800&display=swap" rel="stylesheet">
-<script src="https://cdn.tailwindcss.com"></script>
-<script>
-  tailwind.config = {
-    theme: { extend: {
-      fontFamily: { sans: ['Inter', 'system-ui', 'sans-serif'] },
-      colors: { accent: { DEFAULT: '#065f46', dark: '#044e39', soft: '#ecfdf5' } }
-    } }
-  };
-</script>
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../style.css">
 </head>
-<body class="bg-white text-slate-900 font-sans antialiased">
+<body>
 
-  <!-- Header -->
-  <header class="sticky top-0 z-30 bg-white/95 backdrop-blur border-b border-slate-200">
-    <div class="mx-auto max-w-6xl px-4 sm:px-6 h-16 flex items-center justify-between gap-4">
-      <a href="#top" class="flex flex-col leading-tight">
-        <span class="text-xl font-extrabold text-slate-900">Zopair</span>
-        <span class="hidden sm:block text-xs text-slate-500">Local tools · One-time payment · No subscriptions</span>
-      </a>
-      <div class="flex items-center gap-3 sm:gap-6">
-        <nav class="flex items-center gap-4 sm:gap-6 text-sm font-medium text-slate-700 whitespace-nowrap">
-          <a href="#products" class="hover:text-accent">Tools</a>
-          <a href="#about" class="hover:text-accent">About</a>
-          <a href="#contact" class="hover:text-accent">Contact</a>
-        </nav>
-        <a href="/" lang="ar" hreflang="ar" class="rounded-lg border border-slate-300 px-3 py-1.5 text-sm font-bold text-slate-700 hover:border-accent hover:text-accent transition whitespace-nowrap">العربية</a>
+<header class="top">
+  <div class="wrap top__inner">
+    <a class="brand" href="#top">zopair<span>.</span></a>
+    <form class="search" role="search" id="searchForm" action="#tools">
+      <input id="q" type="search" placeholder="Search tools" aria-label="Search tools" autocomplete="off">
+      <button type="submit" aria-label="Search">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4.3-4.3"/></svg>
+      </button>
+    </form>
+    <a class="toplink toplink--contact" href="#contact">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3.5 6.5 12 13l8.5-6.5"/></svg>
+      Contact
+    </a>
+    <a class="toplink" href="/" lang="ar" hreflang="ar">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.4 2.6 2.4 15.4 0 18M12 3c-2.4 2.6-2.4 15.4 0 18"/></svg>
+      العربية
+    </a>
+  </div>
+</header>
+
+<nav class="nav" aria-label="Site sections">
+  <div class="wrap nav__inner">
+    <a class="is-strong" href="#tools">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      All tools
+    </a>
+    <a href="#products">Featured</a>
+    <a href="#about">About</a>
+    <a href="#contact">Contact</a>
+  </div>
+</nav>
+
+<section id="top" class="hero">
+  <div class="wrap hero__inner">
+    <span class="hero__eyebrow">Local tools · One-time payment · No subscriptions</span>
+    <h1>Tools that get the work done — pay once, own them for good</h1>
+    <p>From an ATS-ready resume builder, to analyzing your store's profit, to taking your hotel's bookings directly. Every tool runs on your own device — no monthly subscriptions and no uploading your data.</p>
+    <a class="btn" href="#products">Browse the tools</a>
+  </div>
+</section>
+
+<div class="wrap hero__cards" id="products">
+  <h2 class="sr-only">Featured tools</h2>
+  <div id="featured" class="cards3"></div>
+</div>
+
+<main>
+  <section id="tools" class="wrap">
+    <div class="panel">
+      <div class="panel__head">
+        <h2>All tools</h2>
+        <span class="panel__count" id="count"></span>
+      </div>
+      <div id="grid" class="grid4"></div>
+      <p class="empty" id="empty">No tool matches your search.</p>
+      <p class="empty" id="error">Could not load the tools.</p>
+    </div>
+  </section>
+
+  <section id="about" class="wrap">
+    <div class="duo">
+      <div class="panel">
+        <h2>About</h2>
+        <p>I build local-first digital tools — every tool runs on your own device, without uploading your data and without a monthly subscription.</p>
+        <p>I believe everyday tools should be simple, private, and paid for once.</p>
+      </div>
+      <div class="panel" id="contact">
+        <h2>Contact</h2>
+        <div class="contact__row">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3.5 6.5 12 13l8.5-6.5"/></svg>
+          <a href="mailto:zopairaly@gmail.com">zopairaly@gmail.com</a>
+        </div>
+        <div class="contact__row">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9h4v12H3zM9 9h3.8v1.7h.05c.53-.95 1.83-1.95 3.76-1.95 4.02 0 4.76 2.5 4.76 5.76V21h-4v-5.6c0-1.34-.02-3.06-1.9-3.06-1.9 0-2.19 1.45-2.19 2.96V21H9z"/></svg>
+          <a href="https://www.linkedin.com/in/aly-zopair-42aab4266/" target="_blank" rel="noopener">LinkedIn</a>
+        </div>
+        <a class="btn btn--block" style="margin-top:14px" href="mailto:zopairaly@gmail.com">Email me</a>
       </div>
     </div>
-  </header>
+  </section>
+</main>
 
-  <!-- Hero -->
-  <section id="top" class="bg-gradient-to-b from-accent-soft to-white border-b border-slate-100">
-    <div class="mx-auto max-w-4xl px-4 sm:px-6 py-14 sm:py-20 text-center">
-      <h1 class="text-3xl sm:text-5xl font-extrabold leading-[1.25] text-slate-900" style="text-wrap: balance">Tools that get the work done — pay once, own them for good</h1>
-      <p class="mt-5 text-base sm:text-lg text-slate-600 leading-relaxed max-w-3xl mx-auto">From an ATS-ready resume builder, to analyzing your store's profit, to taking your hotel's bookings directly. Every tool runs on your own device — no monthly subscriptions and no uploading your data.</p>
-      <a href="#products" class="mt-8 inline-block rounded-xl bg-accent px-8 py-3.5 text-white font-bold text-base hover:bg-accent-dark transition">Browse the tools</a>
+<a class="to-top" href="#top">Back to top</a>
+
+<footer class="foot">
+  <div class="wrap foot__cols">
+    <div>
+      <h4>About Zopair</h4>
+      <a href="#about">About</a>
+      <a href="#contact">Contact</a>
+      <a href="https://zopair.gumroad.com/" target="_blank" rel="noopener">Gumroad store</a>
     </div>
-  </section>
-
-  <!-- Featured -->
-  <section id="products" class="mx-auto max-w-6xl px-4 sm:px-6 py-14 sm:py-16">
-    <h2 class="text-2xl sm:text-3xl font-extrabold mb-8">Featured tools</h2>
-    <div id="featured" class="grid grid-cols-1 lg:grid-cols-3 gap-7"></div>
-  </section>
-
-  <!-- About -->
-  <section id="about" class="bg-slate-50 border-y border-slate-100">
-    <div class="mx-auto max-w-3xl px-4 sm:px-6 py-14 text-center">
-      <h2 class="text-2xl sm:text-3xl font-extrabold mb-6">About</h2>
-      <p class="text-slate-700 leading-loose">I build local-first digital tools — every tool runs on your own device, without uploading your data and without a monthly subscription.</p>
-      <p class="text-slate-700 leading-loose mt-2">I believe everyday tools should be simple, private, and paid for once.</p>
-      <a href="mailto:zopairaly@gmail.com" class="mt-7 inline-block rounded-lg border border-accent text-accent px-5 py-2.5 text-sm font-bold hover:bg-accent-soft transition">Get in touch</a>
+    <div>
+      <h4>Tools</h4>
+      <a href="#products">Featured tools</a>
+      <a href="#tools">All tools</a>
     </div>
-  </section>
-
-  <!-- All tools -->
-  <section id="tools" class="mx-auto max-w-6xl px-4 sm:px-6 py-14 sm:py-16">
-    <h2 class="text-2xl sm:text-3xl font-extrabold mb-8">All tools</h2>
-    <div id="grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5"></div>
-    <p id="error" class="hidden text-center text-slate-500 py-10">Could not load the tools.</p>
-  </section>
-
-  <!-- Footer -->
-  <footer id="contact" class="bg-white border-t border-slate-200">
-    <div class="mx-auto max-w-6xl px-4 sm:px-6 py-10 flex flex-col sm:flex-row items-center justify-between gap-3 text-sm text-slate-600">
-      <p dir="ltr">© <span id="year">2026</span> Zopair</p>
-      <div class="flex items-center gap-6">
-        <a href="mailto:zopairaly@gmail.com" class="hover:text-accent" dir="ltr">zopairaly@gmail.com</a>
-        <a href="https://www.linkedin.com/in/aly-zopair-42aab4266/" target="_blank" rel="noopener" class="hover:text-accent">LinkedIn</a>
-      </div>
+    <div>
+      <h4>Help</h4>
+      <a href="mailto:zopairaly@gmail.com">Ask about a tool</a>
+      <a href="mailto:zopairaly@gmail.com">Problem with a purchase</a>
     </div>
-  </footer>
+    <div>
+      <h4>Language</h4>
+      <a href="/" lang="ar" hreflang="ar">العربية</a>
+      <a href="/en/" lang="en" hreflang="en">English</a>
+    </div>
+  </div>
+  <div class="foot__bottom">
+    <div class="wrap">
+      <span class="foot__brand">zopair<span>.</span></span>
+      <span>© <span id="year">2026</span> Zopair</span>
+      <a href="mailto:zopairaly@gmail.com">zopairaly@gmail.com</a>
+    </div>
+  </div>
+</footer>
 
-  <script>
-    (function () {
-      var featured = document.getElementById('featured');
-      var grid = document.getElementById('grid');
-      var err = document.getElementById('error');
-      var IMG = '../';
+<script>
+  (function () {
+    var featured = document.getElementById('featured');
+    var grid = document.getElementById('grid');
+    var err = document.getElementById('error');
+    var empty = document.getElementById('empty');
+    var countEl = document.getElementById('count');
+    var input = document.getElementById('q');
+    var form = document.getElementById('searchForm');
+    var tiles = [];
+    var IMG = '../';
 
-      function money(p) { return '$' + String(p); }
+    function el(tag, cls) { var e = document.createElement(tag); if (cls) e.className = cls; return e; }
+    function money(p) { return String(p); }
 
-      function buyButton(url, label, big) {
-        var a = document.createElement('a');
-        a.href = url;
-        a.target = '_blank';
-        a.rel = 'noopener';
-        a.className = 'block text-center rounded-xl bg-accent text-white font-bold hover:bg-accent-dark transition ' +
-          (big ? 'px-5 py-3.5 text-base' : 'px-4 py-2.5 text-sm');
-        a.textContent = label;
-        return a;
-      }
+    function priceTag(p, small) {
+      var w = el('span', 'price' + (small ? ' price--sm' : ''));
+      var sym = el('span', 'sym'); sym.textContent = '$';
+      var amt = el('span', 'amt'); amt.textContent = money(p);
+      w.appendChild(sym); w.appendChild(amt);
+      w.setAttribute('dir', 'ltr');
+      return w;
+    }
 
-      function featuredCard(h) {
-        var c = document.createElement('article');
-        c.className = 'bg-white border border-slate-200 rounded-2xl overflow-hidden flex flex-col shadow-sm hover:shadow-md transition';
+    function buyBtn(url, label, extra) {
+      var a = el('a', 'btn ' + (extra || ''));
+      a.href = url; a.target = '_blank'; a.rel = 'noopener';
+      a.textContent = label;
+      return a;
+    }
 
-        var img = document.createElement('img');
-        img.src = IMG + h.cover; img.alt = h.name; img.loading = 'lazy'; img.decoding = 'async';
-        img.className = 'w-full aspect-[16/9] object-cover bg-slate-100';
-        img.setAttribute('width', '640'); img.setAttribute('height', '360');
+    function checkIcon() {
+      var svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+      svg.setAttribute('width', '14'); svg.setAttribute('height', '14');
+      svg.setAttribute('viewBox', '0 0 24 24'); svg.setAttribute('fill', 'none');
+      svg.setAttribute('stroke', 'currentColor'); svg.setAttribute('stroke-width', '2.6');
+      svg.setAttribute('stroke-linecap', 'round'); svg.setAttribute('stroke-linejoin', 'round');
+      var path = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+      path.setAttribute('d', 'M4 12.5l5 5 11-11');
+      svg.appendChild(path);
+      return svg;
+    }
 
-        var body = document.createElement('div');
-        body.className = 'p-6 flex flex-col flex-1 gap-4';
+    function featuredCard(h) {
+      var c = el('article', 'pcard');
 
-        var h3 = document.createElement('h3');
-        h3.className = 'text-lg font-extrabold leading-snug text-slate-900';
-        h3.textContent = h.name;
+      var media = el('div', 'pcard__media');
+      var img = el('img');
+      img.src = IMG + h.cover; img.alt = h.name; img.loading = 'lazy'; img.decoding = 'async';
+      img.setAttribute('width', '640'); img.setAttribute('height', '360');
+      media.appendChild(img);
 
-        var who = document.createElement('p');
-        who.className = 'inline-block self-start rounded-full bg-accent-soft text-accent-dark text-xs font-bold px-3 py-1';
-        who.textContent = h.for_who;
+      var body = el('div', 'pcard__body');
 
-        var solves = document.createElement('p');
-        solves.className = 'text-sm text-slate-700 leading-relaxed';
-        solves.textContent = h.solves;
+      var who = el('p', 'pcard__who'); who.textContent = h.for_who;
 
-        var ul = document.createElement('ul');
-        ul.className = 'space-y-2 text-sm text-slate-600';
-        h.three_points.forEach(function (t) {
-          var li = document.createElement('li');
-          li.className = 'flex gap-2 items-start';
-          var mark = document.createElement('span');
-          mark.className = 'text-accent font-bold leading-6';
-          mark.textContent = '✓';
-          var span = document.createElement('span');
-          span.className = 'leading-6';
-          span.textContent = t;
-          li.appendChild(mark); li.appendChild(span); ul.appendChild(li);
-        });
+      var h3 = el('h3');
+      var titleLink = el('a');
+      titleLink.href = h.url; titleLink.target = '_blank'; titleLink.rel = 'noopener';
+      titleLink.textContent = h.name;
+      h3.appendChild(titleLink);
 
-        var foot = document.createElement('div');
-        foot.className = 'mt-auto pt-2 flex items-center justify-between gap-4';
-        var price = document.createElement('p');
-        price.className = 'text-2xl font-extrabold text-slate-900';
-        price.setAttribute('dir', 'ltr');
-        price.textContent = money(h.price);
-        var btn = buyButton(h.url, 'Buy on Gumroad', true);
-        btn.className += ' flex-1 max-w-[60%]';
-        foot.appendChild(price); foot.appendChild(btn);
+      var solves = el('p', 'pcard__solves'); solves.textContent = h.solves;
 
-        body.appendChild(h3); body.appendChild(who); body.appendChild(solves); body.appendChild(ul); body.appendChild(foot);
-        c.appendChild(img); c.appendChild(body);
-        return c;
-      }
-
-      function shortName(n) {
-        return n.length > 40 ? n.slice(0, 40).trim() + '…' : n;
-      }
-
-      // an English label for the Arabic edition of Mizan, on this page only
-      var TITLE_OVERRIDES = { jumwtt: 'Mizan (Arabic) — Store Sales & Profit Analyzer' };
-
-      function smallCard(p) {
-        var c = document.createElement('article');
-        c.className = 'bg-white border border-slate-200 rounded-xl overflow-hidden flex flex-col shadow-sm hover:shadow transition';
-
-        var img = document.createElement('img');
-        img.src = IMG + p.cover; img.alt = p.name; img.loading = 'lazy'; img.decoding = 'async';
-        img.className = 'w-full aspect-[16/10] object-cover bg-slate-100';
-        img.setAttribute('width', '480'); img.setAttribute('height', '300');
-
-        var body = document.createElement('div');
-        body.className = 'p-4 flex flex-col flex-1 gap-3';
-
-        var label = TITLE_OVERRIDES[p.id] || p.name;
-        var h3 = document.createElement('h3');
-        h3.className = 'text-sm font-bold leading-snug text-slate-900';
-        h3.setAttribute('dir', 'auto');
-        h3.textContent = shortName(label);
-        h3.title = label;
-
-        var foot = document.createElement('div');
-        foot.className = 'mt-auto flex items-center justify-between gap-3';
-        var price = document.createElement('p');
-        price.className = 'text-lg font-extrabold text-slate-900';
-        price.setAttribute('dir', 'ltr');
-        price.textContent = money(p.price);
-        var btn = buyButton(p.url, 'Buy', false);
-        foot.appendChild(price); foot.appendChild(btn);
-
-        body.appendChild(h3); body.appendChild(foot);
-        c.appendChild(img); c.appendChild(body);
-        return c;
-      }
-
-      // same order as the Arabic page; AEGIS pair kept apart
-      var ORDER = ['zopair-pii-redactor','zopair-crm-dedupe','aegis-evidence-starter','zopair-vector-db-sizing',
-        'zopair-offboarding-checklist','zopair-meeting-actions','zopair-k8s-yaml-lint','zopair-cloud-waste',
-        'zopair-invoice-po-check','zopair-schema-drift','zopair-saas-sprawl-audit','digital-shield','pufmfd',
-        'aegis-evidence-enterprise','jumwtt'];
-
-      Promise.all([
-        fetch('heroes.json').then(function (r) { if (!r.ok) throw new Error('heroes.json ' + r.status); return r.json(); }),
-        fetch('../products.json').then(function (r) { if (!r.ok) throw new Error('products.json ' + r.status); return r.json(); })
-      ]).then(function (res) {
-        var heroDefs = res[0], products = res[1];
-
-        // English names, taglines, prices, links and covers all come from products.json
-        var heroes = heroDefs.map(function (d) {
-          var p = products.find(function (x) { return x.id === d.id; });
-          return { id: d.id, name: p.name, price: p.price, url: p.url, cover: p.cover,
-                   for_who: d.for_who, solves: p.tagline, three_points: d.three_points };
-        });
-        var heroIds = heroes.map(function (h) { return h.id; });
-
-        var f = document.createDocumentFragment();
-        heroes.forEach(function (h) { f.appendChild(featuredCard(h)); });
-        featured.appendChild(f);
-
-        var rest = ORDER.map(function (id) { return products.find(function (p) { return p.id === id; }); })
-          .filter(function (p) { return p && heroIds.indexOf(p.id) === -1; });
-        var g = document.createDocumentFragment();
-        rest.forEach(function (p) { g.appendChild(smallCard(p)); });
-        grid.appendChild(g);
-
-        document.getElementById('year').textContent = new Date().getFullYear();
-      }).catch(function (e) {
-        err.classList.remove('hidden');
-        console.error('data load failed:', e.message);
+      var ul = el('ul', 'pcard__points');
+      h.three_points.forEach(function (t) {
+        var li = el('li');
+        li.appendChild(checkIcon());
+        var span = el('span'); span.textContent = t;
+        li.appendChild(span);
+        ul.appendChild(li);
       });
-    })();
-  </script>
+
+      var foot = el('div', 'pcard__foot');
+      var stock = el('span', 'stock'); stock.textContent = 'One-time payment · no subscription';
+      foot.appendChild(stock);
+      var row = el('div');
+      row.style.display = 'grid'; row.style.gap = '10px';
+      row.appendChild(priceTag(h.price, false));
+      row.appendChild(buyBtn(h.url, 'Buy on Gumroad', 'btn--block'));
+      foot.appendChild(row);
+
+      body.appendChild(who); body.appendChild(h3); body.appendChild(solves); body.appendChild(ul); body.appendChild(foot);
+      c.appendChild(media); c.appendChild(body);
+      return c;
+    }
+
+    function shortName(n) { return n.length > 62 ? n.slice(0, 62).trim() + '…' : n; }
+
+    // an English label for the Arabic edition of Mizan, on this page only
+    var TITLE_OVERRIDES = { jumwtt: 'Mizan (Arabic) — Store Sales & Profit Analyzer' };
+
+    function tile(p) {
+      var c = el('article', 'tile');
+      var label = TITLE_OVERRIDES[p.id] || p.name;
+      c.setAttribute('data-q', label.toLowerCase());
+
+      var media = el('div', 'tile__media');
+      var img = el('img');
+      img.src = IMG + p.cover; img.alt = p.name; img.loading = 'lazy'; img.decoding = 'async';
+      img.setAttribute('width', '480'); img.setAttribute('height', '270');
+      media.appendChild(img);
+
+      var h3 = el('h3');
+      var a = el('a');
+      a.href = p.url; a.target = '_blank'; a.rel = 'noopener';
+      a.textContent = shortName(label);
+      h3.title = label;
+      h3.appendChild(a);
+
+      var foot = el('div', 'tile__foot');
+      foot.appendChild(priceTag(p.price, true));
+      foot.appendChild(buyBtn(p.url, 'Buy', 'btn--block'));
+
+      c.appendChild(media); c.appendChild(h3); c.appendChild(foot);
+      return c;
+    }
+
+    // same order as the Arabic page; AEGIS pair kept apart
+    var ORDER = ['zopair-pii-redactor','zopair-crm-dedupe','aegis-evidence-starter','zopair-vector-db-sizing',
+      'zopair-offboarding-checklist','zopair-meeting-actions','zopair-k8s-yaml-lint','zopair-cloud-waste',
+      'zopair-invoice-po-check','zopair-schema-drift','zopair-saas-sprawl-audit','digital-shield','pufmfd',
+      'aegis-evidence-enterprise','jumwtt'];
+
+    function applyFilter() {
+      var term = (input.value || '').trim().toLowerCase();
+      var shown = 0;
+      tiles.forEach(function (t) {
+        var hit = !term || t.getAttribute('data-q').indexOf(term) !== -1;
+        t.style.display = hit ? '' : 'none';
+        if (hit) shown++;
+      });
+      empty.classList.toggle('is-on', shown === 0 && tiles.length > 0);
+      countEl.textContent = term ? (shown + ' result' + (shown === 1 ? '' : 's')) : (tiles.length + ' tools');
+    }
+
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      document.getElementById('tools').scrollIntoView({ behavior: 'smooth', block: 'start' });
+      applyFilter();
+    });
+    input.addEventListener('input', applyFilter);
+
+    Promise.all([
+      fetch('heroes.json').then(function (r) { if (!r.ok) throw new Error('heroes.json ' + r.status); return r.json(); }),
+      fetch('../products.json').then(function (r) { if (!r.ok) throw new Error('products.json ' + r.status); return r.json(); })
+    ]).then(function (res) {
+      var heroDefs = res[0], products = res[1];
+
+      // English names, taglines, prices, links and covers all come from products.json
+      var heroes = heroDefs.map(function (d) {
+        var p = products.find(function (x) { return x.id === d.id; });
+        return { id: d.id, name: p.name, price: p.price, url: p.url, cover: p.cover,
+                 for_who: d.for_who, solves: p.tagline, three_points: d.three_points };
+      });
+      var heroIds = heroes.map(function (h) { return h.id; });
+
+      var f = document.createDocumentFragment();
+      heroes.forEach(function (h) { f.appendChild(featuredCard(h)); });
+      featured.appendChild(f);
+
+      var rest = ORDER.map(function (id) { return products.find(function (p) { return p.id === id; }); })
+        .filter(function (p) { return p && heroIds.indexOf(p.id) === -1; });
+      var g = document.createDocumentFragment();
+      rest.forEach(function (p) { var t = tile(p); tiles.push(t); g.appendChild(t); });
+      grid.appendChild(g);
+
+      document.getElementById('year').textContent = new Date().getFullYear();
+      applyFilter();
+    }).catch(function (e) {
+      err.classList.add('is-on');
+      countEl.textContent = '';
+      console.error('data load failed:', e.message);
+    });
+  })();
+</script>
 <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "348d6492d43246419b300c4008181690"}'></script><!-- End Cloudflare Web Analytics -->
 </body>
 </html>

@@ -160,6 +160,14 @@
     "currency": "USD",
     "url": "https://zopair.gumroad.com/l/jumwtt",
     "cover": "images/jumwtt.webp"
+  },
+  {
+    "id": "content-ops",
+    "name": "Content Ops — Content Planner & Approval Board for Creators",
+    "tagline": "Plan, approve and track every piece of content for one creator or a small team — one offline HTML file, in Arabic and English.",
+    "price": "15",
+    "currency": "USD",
+    "url": "https://zopair.gumroad.com/l/content-ops",
+    "cover": "images/content-ops.webp"
   }
 ]
-

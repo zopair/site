@@ -3,7 +3,7 @@
     "id": "hotel-direct-booking",
     "name": "Hotel Direct Booking System – No Monthly Fees",
     "tagline": "Turn your hotel website into a direct booking channel.",
-    "price": "100",
+    "price": "20",
     "currency": "USD",
     "url": "https://zopair.gumroad.com/l/hotel-direct-booking",
     "cover": "images/hotel-direct-booking.webp"
@@ -21,7 +21,7 @@
     "id": "zopair-pii-redactor",
     "name": "Zopair Redact — Offline PII & Sensitive Data Redactor",
     "tagline": "Redact common personal and sensitive data from files before sharing them with AI tools, clients or colleagues.",
-    "price": "39",
+    "price": "20",
     "currency": "USD",
     "url": "https://zopair.gumroad.com/l/zopair-pii-redactor",
     "cover": "images/zopair-pii-redactor.webp"
@@ -30,7 +30,7 @@
     "id": "zopair-crm-dedupe",
     "name": "Zopair Dupe — CRM Contact & Company Deduplication Tool",
     "tagline": "Find likely duplicate contacts and companies in CRM exports, inspect why records matched, and review proposed merged records before updating your CRM.",
-    "price": "39",
+    "price": "20",
     "currency": "USD",
     "url": "https://zopair.gumroad.com/l/zopair-crm-dedupe",
     "cover": "images/zopair-crm-dedupe.webp"
@@ -39,7 +39,7 @@
     "id": "zopair-vector-db-sizing",
     "name": "Zopair Vector — Vector Database Capacity & Cost Estimator",
     "tagline": "Estimate vector database capacity for RAG and vector search",
-    "price": "39",
+    "price": "20",
     "currency": "USD",
     "url": "https://zopair.gumroad.com/l/zopair-vector-db-sizing",
     "cover": "images/zopair-vector-db-sizing.webp"
@@ -48,7 +48,7 @@
     "id": "zopair-offboarding-checklist",
     "name": "Zopair Exit — Employee Offboarding & Access Revocation Checklist",
     "tagline": "Employee and contractor offboarding checklist for IT and HR",
-    "price": "39",
+    "price": "20",
     "currency": "USD",
     "url": "https://zopair.gumroad.com/l/zopair-offboarding-checklist",
     "cover": "images/zopair-offboarding-checklist.webp"
@@ -57,7 +57,7 @@
     "id": "zopair-meeting-actions",
     "name": "Zopair Actions — Meeting Notes to Action Items & Follow-Up Tracker",
     "tagline": "Turn meeting notes into action items with owners, due dates and status.",
-    "price": "39",
+    "price": "20",
     "currency": "USD",
     "url": "https://zopair.gumroad.com/l/zopair-meeting-actions",
     "cover": "images/zopair-meeting-actions.webp"
@@ -66,7 +66,7 @@
     "id": "zopair-k8s-yaml-lint",
     "name": "Zopair Manifest — Kubernetes YAML Security Misconfiguration Linter",
     "tagline": "Kubernetes YAML security linter for local manifest reviews.",
-    "price": "39",
+    "price": "20",
     "currency": "USD",
     "url": "https://zopair.gumroad.com/l/zopair-k8s-yaml-lint",
     "cover": "images/zopair-k8s-yaml-lint.webp"
@@ -75,7 +75,7 @@
     "id": "zopair-cloud-waste",
     "name": "Zopair Idle — Cloud Waste & Idle Resource Cost Finder",
     "tagline": "Cloud cost audit from inventory exports: identify potential idle or unattached resources and estimate monthly and annual costs without cloud credentials, agents or account access.",
-    "price": "39",
+    "price": "20",
     "currency": "USD",
     "url": "https://zopair.gumroad.com/l/zopair-cloud-waste",
     "cover": "images/zopair-cloud-waste.webp"
@@ -84,7 +84,7 @@
     "id": "zopair-invoice-po-check",
     "name": "Zopair Match — Invoice vs Purchase Order Discrepancy Checker",
     "tagline": "Invoice vs purchase order checker for accounts payable and procurement.",
-    "price": "39",
+    "price": "20",
     "currency": "USD",
     "url": "https://zopair.gumroad.com/l/zopair-invoice-po-check",
     "cover": "images/zopair-invoice-po-check.webp"
@@ -93,7 +93,7 @@
     "id": "zopair-schema-drift",
     "name": "Zopair Drift — JSON, CSV & SQL Schema Change Detector",
     "tagline": "JSON, CSV and SQL schema diff tool.",
-    "price": "39",
+    "price": "20",
     "currency": "USD",
     "url": "https://zopair.gumroad.com/l/zopair-schema-drift",
     "cover": "images/zopair-schema-drift.webp"
@@ -102,7 +102,7 @@
     "id": "zopair-saas-sprawl-audit",
     "name": "Zopair Sprawl — SaaS Subscription & Duplicate Spend Auditor",
     "tagline": "SaaS spend audit from subscription exports",
-    "price": "39",
+    "price": "20",
     "currency": "USD",
     "url": "https://zopair.gumroad.com/l/zopair-saas-sprawl-audit",
     "cover": "images/zopair-saas-sprawl-audit.webp"
@@ -111,7 +111,7 @@
     "id": "aegis-evidence-enterprise",
     "name": "AEGIS Evidence — Enterprise Audit & Governance Pack",
     "tagline": "The AEGIS evidence lifecycle: cross-file key rotation, RFC 3161 timestamps, auditor handover, retention policy and internal team licence.",
-    "price": "39",
+    "price": "20",
     "currency": "USD",
     "url": "https://zopair.gumroad.com/l/aegis-evidence-enterprise",
     "cover": "images/aegis-evidence-enterprise.webp"
@@ -120,7 +120,7 @@
     "id": "aegis-evidence-starter",
     "name": "AEGIS Evidence — Starter Compliance Pack",
     "tagline": "Signed, hash-linked AI-agent tool-call receipts with an offline verifier, CI workflow and audit-evidence templates.",
-    "price": "39",
+    "price": "20",
     "currency": "USD",
     "url": "https://zopair.gumroad.com/l/aegis-evidence-starter",
     "cover": "images/aegis-evidence-starter.webp"
@@ -129,7 +129,7 @@
     "id": "digital-shield",
     "name": "ZOPAIR Digital Shield — Offline AES-256 File Encryption Tool",
     "tagline": "Encrypt files locally with AES-256-GCM and a password-derived key, then save a portable encrypted package.",
-    "price": "39",
+    "price": "20",
     "currency": "USD",
     "url": "https://zopair.gumroad.com/l/digital-shield",
     "cover": "images/digital-shield.webp"
@@ -138,7 +138,7 @@
     "id": "pufmfd",
     "name": "Separate Ledgers — Home Business Budget, Cash Flow & Profit Tracker",
     "tagline": "Home business budget and cash-flow tracker that separates household finances from business income, costs and profit.",
-    "price": "39",
+    "price": "20",
     "currency": "USD",
     "url": "https://zopair.gumroad.com/l/pufmfd",
     "cover": "images/pufmfd.webp"
@@ -147,7 +147,7 @@
     "id": "mizan-en",
     "name": "Mizan Sales & Profit Analyzer — Local Excel/CSV Dashboard",
     "tagline": "Import your store's Excel or CSV sales export to see net profit, product margins, returns, fees and data-quality issues in a private local dashboard.",
-    "price": "39",
+    "price": "20",
     "currency": "USD",
     "url": "https://zopair.gumroad.com/l/mizan-en",
     "cover": "images/mizan-en.webp"
@@ -156,9 +156,10 @@
     "id": "jumwtt",
     "name": "ميزان Mizan — تحليل أرباح المتاجر والمبيعات من Excel وCSV",
     "tagline": "ارفع ملف مبيعات متجرك بصيغة Excel أو CSV واكتشف صافي الربح وربحية كل منتج والمرتجعات والرسوم ومشكلات البيانات",
-    "price": "39",
+    "price": "20",
     "currency": "USD",
     "url": "https://zopair.gumroad.com/l/jumwtt",
     "cover": "images/jumwtt.webp"
   }
 ]
+

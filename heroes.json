@@ -16,7 +16,7 @@
   {
     "id": "jumwtt",
     "name_ar": "ميزان — تحليل أرباح متجرك من Excel وCSV",
-    "price": 39,
+    "price": 20,
     "url": "https://zopair.gumroad.com/l/jumwtt",
     "cover": "images/jumwtt.webp",
     "for_who": "لأصحاب المتاجر الصغيرة والمتوسطة",
@@ -30,7 +30,7 @@
   {
     "id": "hotel-direct-booking",
     "name_ar": "نظام الحجز المباشر للفنادق — بدون رسوم شهرية",
-    "price": 100,
+    "price": 20,
     "url": "https://zopair.gumroad.com/l/hotel-direct-booking",
     "cover": "images/hotel-direct-booking.webp",
     "for_who": "لأصحاب الفنادق الصغيرة والبيوت الريفية",
@@ -42,3 +42,4 @@
     ]
   }
 ]
+

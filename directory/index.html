@@ -20,129 +20,161 @@
 </script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
 <style>
-:root{--green:#15803D;--green-dark:#166534;--navy:#0F2942;--teal:#0D5C46;--page:#F8FAFC;--line:#E2E8F0;--line2:#CBD5E1;--muted:#64748B;--amber:#B45309;--amber-bg:#FFFBEB;--mint:#ECFDF5;--ink:#0F172A}
+:root{
+  --lime:#c1f11d;--lime-dim:#a8d91a;--lime-soft:#e4ff88;--lime-tint:#f2ffd1;
+  --ink:#141414;--body:#3f3f3f;--muted:#6c757d;
+  --canvas:#fffef9;--surface:#ffffff;--soft:#f4f3d8;--soft2:#f0ede7;
+  --line:#e4e5e6;--line2:#d0d0d0;--ok:#02952b;--warn:#ffc13c;--err:#d13d35;
+  --r:16px;--r-lg:22px;--pill:999px;
+  --sh:0 2px 10px rgba(20,20,20,.05);--sh-lg:0 14px 34px rgba(20,20,20,.12);
+}
 *{box-sizing:border-box}
-html{overflow-x:hidden}
-body{margin:0;overflow-x:hidden;background:var(--page);color:var(--ink);font:16px/1.65 "IBM Plex Sans Arabic",Tahoma,Arial,sans-serif}
+html{overflow-x:hidden;-webkit-text-size-adjust:100%}
+body{margin:0;overflow-x:hidden;background:var(--canvas);color:var(--ink);font:16px/1.6 "Cairo","Noto Sans Arabic",Tahoma,Arial,sans-serif;letter-spacing:0}
 a{color:inherit}
 button,input,select,textarea{font:inherit;color:inherit}
 .shell{width:100%;max-width:1120px;margin-inline:auto;padding-inline:16px}
-header{background:#fff;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:20}
+header{background:rgba(255,254,249,.92);backdrop-filter:saturate(1.2) blur(8px);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:20}
 .hrow{display:flex;align-items:center;justify-content:space-between;gap:10px;padding-block:10px}
-.brand{display:flex;align-items:center;gap:9px;min-width:0;overflow:hidden}
+.brand{display:flex;align-items:center;gap:10px;min-width:0;overflow:hidden}
 .brand>div{min-width:0}
-.brand-mark{width:38px;height:38px;border-radius:11px;background:var(--navy);display:grid;place-items:center;color:#fff;flex:0 0 auto}
-.brand h1{font-size:1.05rem;margin:0;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.brand p{margin:0;font-size:.72rem;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.hbtns{display:flex;gap:7px;flex:0 0 auto}
+.brand-mark{width:42px;height:42px;border-radius:14px;background:var(--lime);display:grid;place-items:center;color:var(--ink);flex:0 0 auto}
+.brand h1{font-size:1.06rem;margin:0;font-weight:900;letter-spacing:-.01em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.brand p{margin:0;font-size:.72rem;color:var(--muted);font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hbtns{display:flex;gap:8px;flex:0 0 auto}
 .t-short,.b-short{display:none}
-@media(max-width:440px){.brand p{display:none}.brand h1{font-size:.95rem}.hbtns .btn{padding:0 11px;font-size:.82rem;min-height:40px}.brand-mark{width:34px;height:34px}.t-long{display:none}.t-short{display:inline}.b-long{display:none}.b-short{display:inline}.brand h1{font-size:.92rem}}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;border-radius:11px;border:1px solid transparent;padding:0 13px;min-height:42px;font-weight:600;font-size:.88rem;cursor:pointer;text-decoration:none;background:#fff}
-.btn-primary{background:var(--green-dark);color:#fff}
-.btn-ghost{border-color:var(--line2);color:var(--navy);background:#fff}
-.panel{background:#fff;border:1px solid var(--line);border-radius:16px;padding:16px;margin-top:14px;box-shadow:0 1px 2px rgba(15,41,66,.04)}
-.panel h2{font-size:1.12rem;margin:0 0 4px;font-weight:700}
-.panel .sub{color:var(--muted);font-size:.84rem;margin:0 0 12px}
-.field{display:block;margin-top:9px}
-.field span.lbl{display:block;font-size:.78rem;font-weight:600;color:#475569;margin-bottom:4px}
-input[type=text],input[type=tel],select,textarea{width:100%;min-height:46px;border:1px solid var(--line2);border-radius:10px;background:#fff;padding:9px 11px;font-size:.95rem}
-textarea{min-height:88px;resize:vertical}
-.grid2{display:grid;gap:9px}
+@media(max-width:440px){.brand p{display:none}.hbtns .btn{padding:0 13px;font-size:.82rem;min-height:44px}.brand-mark{width:36px;height:36px;border-radius:12px}.t-long{display:none}.t-short{display:inline}.b-long{display:none}.b-short{display:inline}.brand h1{font-size:.95rem}}
+
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:7px;border-radius:var(--r);border:1px solid transparent;padding:0 16px;min-height:48px;font-weight:800;font-size:.9rem;cursor:pointer;text-decoration:none;background:var(--surface);transition:background .18s ease,transform .06s ease}
+.btn:active{transform:translateY(1px)}
+.btn-primary{background:var(--lime);color:var(--ink)}
+.btn-primary:hover{background:var(--lime-dim)}
+.btn-ghost{background:var(--soft2);border-color:var(--line2);color:var(--ink)}
+
+main.shell{padding-bottom:26px}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:var(--r-lg);padding:18px 16px;margin-top:14px;box-shadow:var(--sh)}
+.hero-top{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px}
+.loc-pill{display:inline-flex;align-items:center;gap:6px;background:var(--soft);border:1px solid #e8e6c6;border-radius:var(--pill);padding:7px 12px;font-size:.8rem;font-weight:800}
+.loc-pill svg{flex:0 0 auto}
+.mk{position:relative;display:inline-block;z-index:0}
+.mk::before{content:"";position:absolute;inset-inline:-3px;bottom:.06em;height:44%;background:var(--lime);border-radius:7px;transform:rotate(-.9deg);z-index:-1}
+.panel h2{font-size:1.42rem;line-height:1.38;margin:0 0 6px;font-weight:900;letter-spacing:-.015em}
+.panel .sub{color:var(--body);font-size:.86rem;margin:0 0 14px;font-weight:600}
+.field{display:block;margin-top:10px}
+.field span.lbl{display:block;font-size:.78rem;font-weight:800;color:var(--body);margin-bottom:6px}
+.search-wrap{position:relative}
+.search-wrap svg{position:absolute;inset-inline-start:14px;top:50%;transform:translateY(-50%);color:var(--muted);pointer-events:none}
+.search-wrap input{padding-inline-start:44px}
+input[type=text],input[type=tel],select,textarea{width:100%;min-height:50px;border:1px solid transparent;border-radius:14px;background:var(--soft2);padding:11px 13px;font-size:.95rem;font-weight:600;appearance:none}
+select{background-image:url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='18' height='18' viewBox='0 0 24 24' fill='none' stroke='%23141414' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:left 14px center;padding-inline-start:40px}
+textarea{min-height:96px;resize:vertical}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--ink);box-shadow:0 0 0 3px rgba(193,241,29,.6);background:var(--surface)}
+.grid2{display:grid;gap:10px}
 @media(min-width:640px){.grid2{grid-template-columns:1fr 1fr}}
-.chips{display:flex;gap:7px;overflow-x:auto;padding:11px 0 3px;scrollbar-width:none}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:12px 0 2px;scrollbar-width:none}
 .chips::-webkit-scrollbar{display:none}
-.chip{white-space:nowrap;border:1px solid var(--line2);background:#fff;border-radius:999px;padding:7px 13px;font-size:.83rem;font-weight:600;color:#334155;cursor:pointer}
-.chip[aria-pressed=true]{background:var(--navy);color:#fff;border-color:var(--navy)}
-.toggles{display:flex;gap:8px;flex-wrap:wrap;margin-top:11px;align-items:center}
-.toggle{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line2);border-radius:999px;padding:6px 11px;font-size:.8rem;font-weight:600;color:#475569;cursor:pointer;background:#fff}
-.toggle[aria-pressed=true]{background:var(--mint);border-color:#A7F3D0;color:var(--green-dark)}
-.reset{margin-inline-start:auto;border:1px solid var(--line2);background:#fff;border-radius:999px;padding:6px 11px;font-size:.8rem;font-weight:600;color:#475569;cursor:pointer}
-.countbar{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:16px;flex-wrap:wrap}
-.countbar h3{margin:0;font-size:.98rem;font-weight:700}
-.pill{background:var(--mint);color:var(--green-dark);border:1px solid #BBF7D0;border-radius:8px;padding:3px 9px;font-size:.82rem;font-weight:700}
-.active{font-size:.8rem;color:var(--muted);margin-top:4px}
-.cards{display:grid;gap:12px;margin-top:11px}
+.chip{white-space:nowrap;border:1px solid var(--line2);background:var(--surface);border-radius:var(--pill);padding:9px 15px;font-size:.84rem;font-weight:800;color:var(--ink);cursor:pointer;transition:background .15s ease}
+.chip[aria-pressed=true]{background:var(--lime);border-color:var(--lime)}
+.toggles{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px;align-items:center}
+.toggle{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line2);border-radius:var(--pill);padding:8px 13px;font-size:.81rem;font-weight:800;color:var(--ink);cursor:pointer;background:var(--surface)}
+.toggle[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:#fff}
+.reset{margin-inline-start:auto;border:0;background:transparent;border-radius:var(--pill);padding:8px 4px;font-size:.81rem;font-weight:800;color:var(--muted);cursor:pointer;text-decoration:underline}
+.countbar{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:18px;flex-wrap:wrap}
+.countbar h3{margin:0;font-size:1.02rem;font-weight:900;letter-spacing:-.01em}
+.active{font-size:.8rem;color:var(--muted);margin-top:4px;font-weight:700}
+.cards{display:grid;gap:12px;margin-top:12px}
 @media(min-width:760px){.cards{grid-template-columns:1fr 1fr}}
-.card{background:#fff;border:1px solid var(--line);border-radius:15px;padding:14px;display:flex;flex-direction:column;gap:9px;box-shadow:0 1px 2px rgba(15,41,66,.04)}
-.card-top{display:flex;align-items:flex-start;justify-content:space-between;gap:8px}
-.card h4{margin:0;font-size:1.06rem;font-weight:700;overflow-wrap:anywhere}
-.badges{display:flex;gap:5px;flex-wrap:wrap;margin-top:3px}
-.badge{font-size:.7rem;font-weight:700;border-radius:7px;padding:2px 7px;border:1px solid}
-.badge-demo{background:var(--amber-bg);border-color:#FDE68A;color:var(--amber)}
-.badge-ok{background:var(--mint);border-color:#BBF7D0;color:var(--green-dark)}
-.tags{display:flex;gap:5px;flex-wrap:wrap}
-.tag{background:#F1F5F9;border:1px solid var(--line);border-radius:7px;padding:2px 8px;font-size:.75rem;color:#475569;font-weight:600}
-.meta{font-size:.83rem;color:var(--muted);margin:0}
-.card-actions{display:grid;grid-template-columns:1.15fr .85fr .85fr;gap:7px;margin-top:auto;padding-top:4px}
-.card-actions .btn{min-height:44px;font-size:.82rem;padding:0 6px}
-.btn-wa{background:var(--green);color:#fff}
-.btn-call,.btn-more{background:#fff;border-color:var(--line2);color:var(--navy)}
-.btn[disabled]{opacity:.5;cursor:not-allowed}
-.empty{background:#fff;border:1px dashed var(--line2);border-radius:15px;padding:26px 18px;text-align:center;margin-top:11px}
-.empty h4{margin:0 0 6px;font-size:1.02rem}
-.empty p{margin:0 auto;max-width:34ch;color:var(--muted);font-size:.88rem}
-.hero-note{display:flex;gap:9px;align-items:flex-start;background:var(--mint);border:1px solid #BBF7D0;border-radius:12px;padding:10px 12px;font-size:.83rem;color:var(--green-dark);margin-top:12px}
-.benefit{background:var(--navy);color:#fff;border-radius:16px;padding:18px;margin-top:14px}
-.benefit .kicker{display:inline-block;background:rgba(255,255,255,.12);border-radius:7px;padding:3px 9px;font-size:.74rem;font-weight:700;margin-bottom:9px}
-.benefit h3{margin:0 0 7px;font-size:1.16rem;line-height:1.45}
-.benefit p{margin:0;font-size:.86rem;color:#CBD5E1}
-.benefit ul{display:flex;gap:12px;flex-wrap:wrap;list-style:none;padding:11px 0 0;margin:11px 0 0;border-top:1px solid rgba(255,255,255,.16);font-size:.78rem;color:#E2E8F0}
-.benefit li::before{content:"●";color:#4ADE80;margin-inline-end:5px;font-size:.6rem}
-.form-card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:16px;margin-top:12px}
-.form-card h3{margin:0 0 3px;font-size:1.06rem}
-.form-card .sub{color:var(--muted);font-size:.82rem;margin:0 0 10px}
-.consent{display:flex;gap:9px;align-items:flex-start;margin-top:14px;font-size:.84rem;color:#334155}
-.consent input{width:20px;height:20px;margin-top:2px;flex:0 0 auto}
-.state{font-size:.88rem;margin-top:11px;font-weight:600;color:var(--green-dark);min-height:1.2em}
-.state.err{color:#B91C1C}
-.back{display:inline-flex;align-items:center;gap:6px;font-size:.85rem;font-weight:600;color:var(--navy);text-decoration:none;margin-top:12px}
-.confirm{background:#fff;border:1px solid var(--line);border-radius:16px;padding:22px 16px;text-align:center;margin-top:14px}
-.confirm .tick{width:52px;height:52px;border-radius:50%;background:var(--mint);color:var(--green-dark);display:grid;place-items:center;margin:0 auto 10px;font-size:1.5rem}
-.confirm h3{margin:0 0 6px;font-size:1.1rem}
-.confirm p{margin:0 auto;max-width:36ch;color:var(--muted);font-size:.9rem}
-.confirm .btn{margin-top:14px;width:100%}
-.modal{position:fixed;inset:0;background:rgba(15,23,42,.55);display:none;align-items:flex-end;justify-content:center;z-index:60;padding:0}
-.modal.show{display:flex}
-.modal-box{background:#fff;width:100%;max-width:560px;border-radius:18px 18px 0 0;padding:16px;max-height:88vh;overflow:auto}
-.modal-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:8px}
-.modal-head h3{margin:0;font-size:1.06rem}
-.close{border:0;background:#F1F5F9;border-radius:9px;width:36px;height:36px;font-size:1.1rem;cursor:pointer}
-.kv{display:grid;grid-template-columns:auto 1fr;gap:6px 10px;font-size:.86rem;margin-top:10px}
-.kv dt{color:var(--muted);font-weight:600}
-.kv dd{margin:0}
-.admin-card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:16px;margin-top:14px}
-.admin-card h3{margin:0 0 4px;font-size:1.04rem}
-.note{background:var(--amber-bg);border:1px solid #FDE68A;color:#78350F;border-radius:12px;padding:11px 13px;font-size:.83rem;margin-top:12px}
-footer{border-top:1px solid var(--line);margin-top:24px;padding-block:16px;text-align:center;font-size:.78rem;color:var(--muted)}
-[hidden]{display:none!important}
-:focus-visible{outline:2px solid var(--green);outline-offset:2px}
-.fields-wrap{margin-top:20px}
-.fields-h{font-size:1.02rem;margin:0 0 3px}
-.fields-sub{color:var(--muted);font-size:.83rem;margin:0 0 10px}
-.fields{display:grid;gap:8px;grid-template-columns:1fr 1fr}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--r-lg);padding:15px;display:flex;flex-direction:column;gap:10px;box-shadow:var(--sh)}
+.card-top{display:flex;align-items:center;gap:11px}
+.av{width:46px;height:46px;border-radius:50%;background:var(--lime-tint);border:1.5px solid var(--lime);display:grid;place-items:center;font-weight:900;font-size:1.06rem;flex:0 0 auto;color:var(--ink)}
+.card-id{min-width:0}
+.card h4{margin:0;font-size:1.06rem;font-weight:900;letter-spacing:-.01em;overflow-wrap:anywhere}
+.badges{display:flex;gap:6px;flex-wrap:wrap;margin-top:4px}
+.badge{font-size:.7rem;font-weight:900;border-radius:var(--pill);padding:3px 9px;border:1px solid}
+.badge-demo{background:var(--soft);border-color:#e8e6c6;color:#5b5a35}
+.badge-ok{background:var(--lime-tint);border-color:var(--lime);color:#3d4a00}
+.loc{display:flex;align-items:center;gap:7px;font-size:.85rem;font-weight:800;color:var(--ink)}
+.loc svg{flex:0 0 auto;color:var(--ink)}
+.tags{display:flex;gap:6px;flex-wrap:wrap}
+.tag{background:var(--soft2);border:1px solid var(--line);border-radius:var(--pill);padding:4px 11px;font-size:.76rem;color:var(--body);font-weight:800}
+.meta{font-size:.83rem;color:var(--muted);margin:0;font-weight:600}
+.card-actions{display:grid;grid-template-columns:1.2fr .8fr .8fr;gap:8px;margin-top:auto;padding-top:6px}
+.card-actions .btn{min-height:46px;font-size:.83rem;padding:0 8px;border-radius:14px}
+.btn-wa{background:var(--lime);color:var(--ink);font-weight:900}
+.btn-wa:hover{background:var(--lime-dim)}
+.btn-call,.btn-more{background:var(--soft2);border-color:var(--line2);color:var(--ink)}
+.btn[disabled]{opacity:.45;cursor:not-allowed}
+.empty{background:var(--surface);border:1px dashed var(--line2);border-radius:var(--r-lg);padding:28px 18px;text-align:center;margin-top:12px}
+.empty h4{margin:10px 0 6px;font-size:1.08rem;font-weight:900}
+.empty p{margin:0 auto;max-width:34ch;color:var(--body);font-size:.88rem;font-weight:600}
+.empty .empty-ico{width:58px;height:58px;border-radius:50%;background:var(--lime);display:grid;place-items:center;margin:0 auto}
+.hero-note{display:flex;gap:9px;align-items:center;background:var(--lime-tint);border:1px solid var(--lime);border-radius:16px;padding:11px 13px;font-size:.83rem;color:#3d4a00;margin-top:12px;font-weight:700}
+.fields-wrap{margin-top:24px}
+.fields-h{font-size:1.12rem;margin:0 0 3px;font-weight:900;letter-spacing:-.01em}
+.fields-sub{color:var(--body);font-size:.84rem;margin:0 0 12px;font-weight:600}
+.fields{display:grid;gap:9px;grid-template-columns:1fr 1fr}
 @media(min-width:760px){.fields{grid-template-columns:repeat(4,1fr)}}
-.field-btn{background:#fff;border:1px solid var(--line);border-radius:12px;padding:10px 11px;text-align:start;cursor:pointer;display:flex;flex-direction:column;gap:3px}
-.field-btn strong{font-size:.86rem;font-weight:700;display:flex;justify-content:space-between;gap:6px;align-items:baseline}
-.field-btn em{font-style:normal;font-size:.72rem;font-weight:700;color:var(--green-dark);background:var(--mint);border:1px solid #BBF7D0;border-radius:6px;padding:1px 6px;flex:0 0 auto}
-.field-btn span{font-size:.73rem;color:var(--muted);line-height:1.5}
-.field-btn[aria-pressed=true]{border-color:var(--navy);box-shadow:inset 0 0 0 1px var(--navy)}
-footer a{color:var(--navy);font-weight:700}
+.field-btn{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:12px;text-align:start;cursor:pointer;display:flex;flex-direction:column;gap:4px;transition:box-shadow .15s ease}
+.field-btn strong{font-size:.87rem;font-weight:900;display:flex;justify-content:space-between;gap:6px;align-items:baseline}
+.field-btn em{font-style:normal;font-size:.74rem;font-weight:900;color:var(--ink);background:var(--lime);border-radius:8px;padding:1px 7px;flex:0 0 auto}
+.field-btn span{font-size:.73rem;color:var(--muted);line-height:1.5;font-weight:600}
+.field-btn[aria-pressed=true]{border-color:var(--ink);box-shadow:0 0 0 2px var(--lime)}
+
+.back{display:inline-flex;align-items:center;gap:6px;font-size:.85rem;font-weight:800;color:var(--ink);text-decoration:none;margin-top:14px;background:var(--soft2);border:1px solid var(--line2);border-radius:var(--pill);padding:7px 13px}
+.sheet{background:var(--surface);border:1px solid var(--line);border-radius:26px;box-shadow:var(--sh-lg);margin-top:12px;overflow:hidden}
+.sheet__grab{width:46px;height:5px;border-radius:99px;background:var(--line2);margin:10px auto 0}
+.sheet__head{padding:12px 18px 4px}
+.sheet__body{padding:4px 18px 18px}
+.step{display:inline-flex;align-items:center;gap:6px;background:var(--lime);color:var(--ink);border-radius:var(--pill);padding:4px 11px;font-size:.75rem;font-weight:900;margin-bottom:8px}
+.sheet h3{margin:0 0 4px;font-size:1.18rem;font-weight:900;letter-spacing:-.01em}
+.sheet .sub{color:var(--body);font-size:.83rem;margin:0;font-weight:600}
+.benefit{background:var(--ink);color:#fff;border-radius:var(--r-lg);padding:18px;margin-top:14px}
+.benefit .kicker{display:inline-block;background:var(--lime);color:var(--ink);border-radius:var(--pill);padding:4px 11px;font-size:.74rem;font-weight:900;margin-bottom:10px}
+.benefit h3{margin:0 0 8px;font-size:1.14rem;line-height:1.45;font-weight:900}
+.benefit p{margin:0;font-size:.86rem;color:#d7d7d7;font-weight:600}
+.benefit ul{display:flex;gap:14px;flex-wrap:wrap;list-style:none;padding:12px 0 0;margin:12px 0 0;border-top:1px solid #2c2c2c;font-size:.79rem;color:#efefef;font-weight:700}
+.benefit li::before{content:"●";color:var(--lime);margin-inline-end:6px;font-size:.6rem}
+.consent{display:flex;gap:10px;align-items:flex-start;margin-top:16px;font-size:.84rem;color:var(--body);font-weight:600}
+.consent input{width:22px;height:22px;margin-top:1px;flex:0 0 auto;accent-color:var(--lime)}
+.state{font-size:.88rem;margin-top:12px;font-weight:800;color:var(--ok);min-height:1.2em}
+.state.err{color:var(--err)}
+.confirm{background:var(--surface);border:1px solid var(--line);border-radius:26px;padding:26px 18px;text-align:center;margin-top:14px;box-shadow:var(--sh-lg)}
+.confirm .tick{width:64px;height:64px;border-radius:50%;background:var(--lime);color:var(--ink);display:grid;place-items:center;margin:0 auto 14px}
+.confirm h3{margin:0 0 8px;font-size:1.24rem;font-weight:900}
+.confirm p{margin:0 auto;max-width:34ch;color:var(--body);font-size:.9rem;font-weight:600}
+.confirm .btn{margin-top:16px;width:100%}
+.modal{position:fixed;inset:0;background:rgba(20,20,20,.55);display:none;align-items:flex-end;justify-content:center;z-index:60;padding:0}
+.modal.show{display:flex}
+.modal-box{background:var(--surface);width:100%;max-width:560px;border-radius:26px 26px 0 0;padding:14px 16px 18px;max-height:88vh;overflow:auto}
+.modal-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:6px}
+.modal-head h3{margin:0;font-size:1.1rem;font-weight:900}
+.close{border:0;background:var(--soft2);border-radius:50%;width:38px;height:38px;font-size:1.05rem;cursor:pointer;font-weight:800}
+.kv{display:grid;grid-template-columns:auto 1fr;gap:8px 12px;font-size:.87rem;margin-top:12px}
+.kv dt{color:var(--muted);font-weight:800}
+.kv dd{margin:0;font-weight:700}
+.admin-card{background:var(--surface);border:1px solid var(--line);border-radius:var(--r-lg);padding:16px;margin-top:14px;box-shadow:var(--sh)}
+.admin-card h3{margin:0 0 4px;font-size:1.05rem;font-weight:900}
+.note{background:var(--soft);border:1px solid #e8e6c6;color:#5b5a35;border-radius:14px;padding:12px 13px;font-size:.83rem;margin-top:12px;font-weight:700}
+footer{border-top:1px solid var(--line);margin-top:28px;padding-block:18px;text-align:center;font-size:.78rem;color:var(--muted);font-weight:600}
+footer a{color:var(--ink);font-weight:900}
+[hidden]{display:none!important}
+:focus-visible{outline:3px solid var(--lime);outline-offset:2px}
 </style>
 </head>
 <body>
 <header>
   <div class="shell hrow">
     <div class="brand">
-      <span class="brand-mark" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 21s7-6.1 7-11a7 7 0 1 0-14 0c0 4.9 7 11 7 11z"/><circle cx="12" cy="10" r="2.6"/></svg></span>
+      <span class="brand-mark" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s7-6.1 7-11a7 7 0 1 0-14 0c0 4.9 7 11 7 11z"/><circle cx="12" cy="10" r="2.4"/></svg></span>
       <div>
         <h1><span class="t-long">دليل خدمات الإسماعيلية</span><span class="t-short">دليل الإسماعيلية</span></h1>
-        <p>دليل محلي بمبادرة لأهل الإسماعيلية</p>
+        <p>خدمات حيّك · تواصل مباشر</p>
       </div>
     </div>
     <div class="hbtns">
-      <a class="btn btn-primary" href="#register"><span class="b-long">سجّل كمقدم خدمة</span><span class="b-short">سجّل</span></a>
+      <a class="btn btn-primary" href="#register"><span class="b-long">اطلب إضافة خدمتك</span><span class="b-short">أضف خدمتك</span></a>
       <a class="btn btn-ghost" href="#admin" aria-label="لوحة الإدارة">الإدارة</a>
     </div>
   </div>
@@ -151,27 +183,34 @@ footer a{color:var(--navy);font-weight:700}
 <main class="shell" id="main">
   <section id="home-view">
     <div class="panel">
-      <h2>ابحث وتواصل مباشرة مع مقدمي الخدمات في الإسماعيلية</h2>
-      <p class="sub">126 مهنة وتخصص في 14 مجال. اختار الحي أو المجال وتواصل مباشرة مع مقدم الخدمة بدون وسيط.</p>
-      <label class="field"><span class="lbl">البحث بالاسم أو الكلمات المفتاحية</span>
-        <input type="text" id="q" placeholder="مثال: سباك، أكل بيتي، تمريض، دروس، تصميم..." autocomplete="off">
+      <div class="hero-top">
+        <span class="loc-pill"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s7-6.1 7-11a7 7 0 1 0-14 0c0 4.9 7 11 7 11z"/><circle cx="12" cy="10" r="2.4"/></svg>الإسماعيلية</span>
+        <span class="loc-pill" style="background:var(--lime);border-color:var(--lime)">126 مهنة · 14 مجال</span>
+      </div>
+      <h2>لاقي اللي محتاجه <span class="mk">في حيّك</span></h2>
+      <p class="sub">اختار المجال والمنطقة، وشوف مقدم الخدمة، وكلّمه على واتساب على طول — بدون وسيط وبدون عمولة.</p>
+      <label class="field"><span class="lbl">بتدوّر على إيه؟</span>
+        <span class="search-wrap">
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.2-3.2"/></svg>
+          <input type="text" id="q" placeholder="سباك، أكل بيتي، تمريض، دروس..." autocomplete="off">
+        </span>
       </label>
       <div class="grid2">
-        <label class="field"><span class="lbl">المنطقة / الحي</span><select id="f-area"></select></label>
-        <label class="field"><span class="lbl">التخصص / نوع الخدمة</span><select id="f-service"></select></label>
+        <label class="field"><span class="lbl">المنطقة</span><select id="f-area"></select></label>
+        <label class="field"><span class="lbl">التخصص</span><select id="f-service"></select></label>
       </div>
-      <div class="chips" id="chips" role="group" aria-label="التصنيفات"></div>
+      <div class="chips" id="chips" role="group" aria-label="المجالات"></div>
       <div class="toggles">
         <button class="toggle" id="t-24" aria-pressed="false" type="button">متاح 24 ساعة</button>
-        <button class="toggle" id="t-home" aria-pressed="false" type="button">من المنزل فقط</button>
-        <button class="reset" id="reset" type="button">إعادة ضبط الفلتر</button>
+        <button class="toggle" id="t-home" aria-pressed="false" type="button">من المنزل</button>
+        <button class="reset" id="reset" type="button">إعادة ضبط</button>
       </div>
     </div>
 
     <div class="countbar"><h3 id="count">جارٍ تحميل الدليل…</h3></div>
     <p class="active" id="active-filters" hidden></p>
     <div class="cards" id="cards"></div>
-    <div class="hero-note"><span aria-hidden="true">✓</span><span>كل الأرقام هنا من مقدمي خدمة حقيقيين وافقوا على النشر. الدليل مجاني للطرفين، وبدون عمولة.</span></div>
+    <div class="hero-note"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m5 13 4 4L19 7"/></svg><span>كل الأرقام هنا لمقدمي خدمة حقيقيين وافقوا على النشر. الدليل مجاني، وبدون عمولة.</span></div>
     <section class="fields-wrap">
       <h2 class="fields-h">المجالات والمهن في الدليل</h2>
       <p class="fields-sub">126 مهنة وتخصص في 14 مجال — دوس على المجال تشوف مهنه ومقدمي الخدمة فيه.</p>
@@ -182,39 +221,43 @@ footer a{color:var(--navy);font-weight:700}
   <section id="register-view" hidden>
     <a class="back" href="#home">→ العودة للدليل</a>
     <div class="benefit">
-      <span class="kicker">فرصة داخل إحياء الإسماعيلية</span>
-      <h3>انضم إلى دليل خدمات الإسماعيلية واعرض مهارتك أو مشروعك المنزلي</h3>
-      <p>سواء كنت بتدير حضانة منزلية، مطبخ أكل بيتي، تفصيل وخياطة، دروس أو صيانة — الدليل بيوصلك للناس في منطقتك بدون أي عمولة أو رسوم اشتراك.</p>
-      <ul><li>إدراج مجاني 100% بدون عمولة</li><li>تواصل مباشر عبر واتساب</li><li>ظهور لأهالي حيك والمناطق المجاورة</li></ul>
+      <span class="kicker">مجاني بالكامل</span>
+      <h3>اعرض مهارتك أو مشروعك المنزلي لأهل حيّك</h3>
+      <p>حضانة منزلية، مطبخ أكل بيتي، تفصيل، دروس، صيانة — أي خدمة بتقدمها، الدليل بيوصّلها للناس في منطقتك.</p>
+      <ul><li>بدون رسوم وبدون عمولة</li><li>تواصل مباشر على واتساب</li><li>ظهور بعد المراجعة</li></ul>
     </div>
-    <div class="form-card">
-      <h3>بيانات مقدم الخدمة</h3>
-      <p class="sub">كل البيانات بتتحفظ للمراجعة، ومش هتظهر غير بعد الموافقة.</p>
-      <form id="reg-form" novalidate>
-        <label class="field"><span class="lbl">الاسم أو اسم المشروع *</span><input type="text" id="r-name" maxlength="100" required autocomplete="name" placeholder="مثال: مطبخ أم كريم / م. أحمد الشناوي"></label>
-        <div class="grid2">
+    <div class="sheet">
+      <div class="sheet__grab" aria-hidden="true"></div>
+      <div class="sheet__head">
+        <span class="step">طلب إضافة خدمة</span>
+        <h3>بياناتك</h3>
+        <p class="sub">كل البيانات بتتحفظ للمراجعة، ومش هتظهر غير بعد الموافقة.</p>
+      </div>
+      <div class="sheet__body">
+        <form id="reg-form" novalidate>
+          <label class="field"><span class="lbl">الاسم أو اسم المشروع *</span><input type="text" id="r-name" maxlength="100" required autocomplete="name" placeholder="مثال: مطبخ أم كريم"></label>
           <label class="field"><span class="lbl">التخصص / نوع الخدمة *</span><select id="r-service" required></select></label>
-          <label class="field"><span class="lbl">المنطقة / الحي *</span><select id="r-area" required></select></label>
-        </div>
-        <label class="field" id="r-other-wrap" hidden><span class="lbl">اكتب تخصصك *</span><input type="text" id="r-other" maxlength="60" placeholder="اكتب الخدمة اللي بتقدمها"></label>
-        <div class="grid2">
-          <label class="field"><span class="lbl">طريقة تقديم الخدمة *</span><select id="r-mode" required></select></label>
-          <label class="field"><span class="lbl">رقم الواتساب / البلتوك المصري *</span><input type="tel" id="r-phone" maxlength="25" required inputmode="tel" placeholder="01xxxxxxxxx" dir="ltr"></label>
-        </div>
-        <label class="field"><span class="lbl">مواعيد العمل</span><input type="text" id="r-hours" maxlength="80" placeholder="مثال: يومياً من 10 ص إلى 9 م"></label>
-        <label class="field"><span class="lbl">نطاق التغطية</span><input type="text" id="r-coverage" maxlength="80" placeholder="مثال: الشيخ زايد والمناطق المجاورة"></label>
-        <label class="field"><span class="lbl">نبذة عن الخدمة</span><textarea id="r-bio" maxlength="180" placeholder="اكتب سطرين عن خدمتك وأسعارك التقريبية"></textarea></label>
-        <label class="consent"><input type="checkbox" id="r-consent"><span>أوافق إن اسمي وتخصصي ومنطقتي ورقم شغلي يظهروا في الدليل بعد موافقة الإدارة.</span></label>
-        <input type="text" id="r-hp" name="hp" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;inset-inline-start:0;top:0;width:1px;height:1px;opacity:0;pointer-events:none;overflow:hidden;border:0;padding:0;margin:0">
-        <p class="state" id="reg-state"></p>
-        <button class="btn btn-primary" type="submit" id="reg-submit" style="width:100%;margin-top:6px">إرسال الطلب للمراجعة</button>
-      </form>
+          <label class="field" id="r-other-wrap" hidden><span class="lbl">اكتب تخصصك *</span><input type="text" id="r-other" maxlength="60" placeholder="اكتب الخدمة اللي بتقدمها"></label>
+          <div class="grid2">
+            <label class="field"><span class="lbl">المنطقة *</span><select id="r-area" required></select></label>
+            <label class="field"><span class="lbl">طريقة التقديم *</span><select id="r-mode" required></select></label>
+          </div>
+          <label class="field"><span class="lbl">رقم الواتساب *</span><input type="tel" id="r-phone" maxlength="25" required inputmode="tel" placeholder="01xxxxxxxxx" dir="ltr"></label>
+          <label class="field"><span class="lbl">مواعيد العمل</span><input type="text" id="r-hours" maxlength="80" placeholder="يومياً من 10 ص إلى 9 م"></label>
+          <label class="field"><span class="lbl">نطاق التغطية</span><input type="text" id="r-coverage" maxlength="80" placeholder="الشيخ زايد والمناطق المجاورة"></label>
+          <label class="field"><span class="lbl">نبذة عن الخدمة</span><textarea id="r-bio" maxlength="180" placeholder="سطرين عن خدمتك وأسعارك التقريبية"></textarea></label>
+          <label class="consent"><input type="checkbox" id="r-consent"><span>أوافق إن اسمي وتخصصي ومنطقتي ورقم شغلي يظهروا في الدليل بعد موافقة الإدارة.</span></label>
+          <input type="text" id="r-hp" name="hp" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;inset-inline-start:0;top:0;width:1px;height:1px;opacity:0;pointer-events:none;overflow:hidden;border:0;padding:0;margin:0">
+          <p class="state" id="reg-state"></p>
+          <button class="btn btn-primary" type="submit" id="reg-submit" style="width:100%;margin-top:8px">أرسل الطلب</button>
+        </form>
+      </div>
     </div>
   </section>
 
   <section id="confirm-view" hidden>
     <div class="confirm">
-      <div class="tick" aria-hidden="true">✓</div>
+      <div class="tick" aria-hidden="true"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="m5 13 4 4L19 7"/></svg></div>
       <h3>تم استلام طلبك</h3>
       <p>طلبك اتحفظ وهيتراجع، ومش هيظهر على الموقع غير بعد الموافقة.</p>
       <a class="btn btn-ghost" href="#home">رجوع للدليل</a>
@@ -223,14 +266,20 @@ footer a{color:var(--navy);font-weight:700}
 
   <section id="admin-view" hidden>
     <a class="back" href="#home">→ العودة للدليل</a>
-    <div class="admin-card">
-      <h3>نشر طلب بكود الموافقة</h3>
-      <p class="sub" style="color:var(--muted);font-size:.83rem;margin:0 0 8px">الصق الكود اللي وصلك، والنشر بيحصل فوراً.</p>
-      <form id="approve-form">
-        <label class="field"><span class="lbl">كود الموافقة</span><input type="text" id="approve-code" dir="ltr" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="40" required placeholder="XXXX-XXXX"></label>
-        <p class="state" id="approve-state"></p>
-        <button class="btn btn-primary" type="submit" style="width:100%;margin-top:6px">وافق وانشر</button>
-      </form>
+    <div class="sheet">
+      <div class="sheet__grab" aria-hidden="true"></div>
+      <div class="sheet__head">
+        <span class="step">الإدارة</span>
+        <h3>نشر طلب بكود الموافقة</h3>
+        <p class="sub">الصق الكود اللي وصلك، والنشر بيحصل فوراً.</p>
+      </div>
+      <div class="sheet__body">
+        <form id="approve-form">
+          <label class="field"><span class="lbl">كود الموافقة</span><input type="text" id="approve-code" dir="ltr" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="40" required placeholder="XXXX-XXXX"></label>
+          <p class="state" id="approve-state"></p>
+          <button class="btn btn-primary" type="submit" style="width:100%;margin-top:8px">وافق وانشر</button>
+        </form>
+      </div>
     </div>
   </section>
 </main>
@@ -305,13 +354,18 @@ function filtered(){
 }
 function card(r){
   const c=el("article","card");
-  const left=el("div","");
+  const av=el("div","av",String(r.name||"").trim().charAt(0));
+  const left=el("div","card-id");
   left.append(el("h4","",r.name));
   const badges=el("div","badges");
   badges.append(el("span",r.demo?"badge badge-demo":"badge badge-ok",r.demo?"نموذج استرشادي":"موثّق"));
   left.append(badges);
-  const top=el("div","card-top");top.append(left);c.append(top);
-  const tags=el("div","tags");tags.append(el("span","tag",r.area));tags.append(el("span","tag",r.service));if(r.mode)tags.append(el("span","tag",r.mode));c.append(tags);
+  const top=el("div","card-top");top.append(av,left);c.append(top);
+  const loc=el("div","loc");
+  loc.innerHTML='<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s7-6.1 7-11a7 7 0 1 0-14 0c0 4.9 7 11 7 11z"/><circle cx="12" cy="10" r="2.4"/></svg>';
+  loc.append(el("span","",r.area));
+  c.append(loc);
+  const tags=el("div","tags");tags.append(el("span","tag",r.service));if(r.mode)tags.append(el("span","tag",r.mode));c.append(tags);
   if(r.bio)c.append(el("p","meta",r.bio));
   if(r.hours)c.append(el("p","meta","المواعيد: "+r.hours));
   if(r.count!=null)c.append(el("p","meta","عدد التواصل: "+r.count));
@@ -354,6 +408,8 @@ function render(){
   const box=$("cards");box.innerHTML="";
   if(!list.length){
     const e=el("div","empty");
+    const ico=el("div","empty-ico");ico.innerHTML='<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#141414" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.2-3.2"/></svg>';
+    e.append(ico);
     e.append(el("h4","","الدليل لسه بيكبر"));
     e.append(el("p","","الدليل جديد، وكل مقدم خدمة بيظهر هنا بعد الموافقة. لو انت صنايعي أو عندك مشروع منزلي، سجّل بياناتك وهنراجعها."));
     const a=document.createElement("a");a.className="btn btn-primary";a.href="#register";a.textContent="سجّل كمقدم خدمة";a.style.marginTop="12px";e.append(a);

@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="canonical" href="https://zopair.dpdns.org/service/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="تجهيز موقعك للفهرسة على جوجل — خدمة تنفيذ | Zopair">
+<meta property="og:description" content="إثبات الملكية، خريطة الموقع، robots.txt، إصلاح اللي يمنع الفهرسة، وطلب الفهرسة — بتقرير بالصور ومتابعة ٧ أيام. من غير باسورد ومن غير وعد بفهرسة مضمونة.">
+<meta property="og:url" content="https://zopair.dpdns.org/service/">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+<title>تجهيز موقعك للفهرسة على جوجل — خدمة تنفيذ | Zopair</title>
+<meta name="description" content="خدمة تجهيز كاملة لـ Google Search Console: إثبات الملكية عبر DNS، خريطة الموقع، robots.txt، إصلاح اللي يمنع الفهرسة، طلب الفهرسة، تقرير بالصور ومتابعة ٧ أيام. من غير باسورد ومن غير وعد بفهرسة مضمونة.">
+<style>
+:root{
+  --ink:#0f1111; --muted:#5b6360; --line:#e3e9e6; --emerald:#065f46; --emerald2:#0b7a5b;
+  --mint:#10b981; --soft:#f5f8f7; --warnbg:#fff8ec; --stopbg:#fef2f2; --okbg:#ecfdf5;
+}
+*{box-sizing:border-box}
+body{margin:0;font-family:Tajawal,"Segoe UI",Arial,sans-serif;color:var(--ink);background:#fff;font-size:17px;line-height:1.85}
+.wrap{max-width:860px;margin:0 auto;padding:0 18px}
+h1,h2,h3,h4{margin:0;line-height:1.35;text-wrap:balance}
+p{margin:0 0 14px}
+a{color:var(--emerald2);text-decoration:none;border-bottom:1px solid rgba(11,122,91,.3)}
+ul,ol{margin:0 0 14px;padding-inline-start:22px}
+li{margin:6px 0}
+code{font-family:ui-monospace,Menlo,Consolas,monospace;background:var(--soft);padding:2px 6px;border-radius:5px;font-size:.86em;direction:ltr;display:inline-block;word-break:break-all}
+
+.hero{background:linear-gradient(150deg,#04352a 0%,#065f46 55%,#0b7a5b 100%);color:#fff;padding:56px 0 48px;position:relative;overflow:hidden}
+.hero::after{content:"";position:absolute;inset-inline-start:-120px;top:-120px;width:380px;height:380px;border-radius:50%;background:rgba(16,185,129,.18)}
+.hero .wrap{position:relative;z-index:2}
+.brand{display:flex;align-items:center;gap:10px;font-weight:800;letter-spacing:.5px;font-size:15px;color:#d1fae5}
+.brand i{display:inline-grid;place-items:center;width:30px;height:30px;border-radius:8px;background:#fff;color:var(--emerald);font-style:normal;font-weight:800}
+.kicker{margin-top:30px;display:inline-block;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.25);color:#ecfdf5;font-size:13px;padding:6px 12px;border-radius:999px}
+.hero h1{font-size:38px;font-weight:800;margin-top:16px;line-height:1.28;max-width:26ch}
+.hero .sub{margin-top:14px;font-size:17.5px;color:#d1fae5;max-width:52ch;line-height:1.75}
+.hero .meta{margin-top:22px;display:flex;flex-wrap:wrap;gap:9px;font-size:13.5px;color:#a7f3d0}
+.hero .meta span{background:rgba(0,0,0,.18);border:1px solid rgba(255,255,255,.16);padding:6px 11px;border-radius:8px}
+
+.price{margin-top:26px;background:#fff;color:var(--ink);border-radius:16px;padding:20px 22px;display:flex;flex-wrap:wrap;align-items:center;gap:18px;justify-content:space-between;box-shadow:0 18px 40px rgba(0,0,0,.22)}
+.price .amt{font-size:34px;font-weight:800;color:var(--emerald);line-height:1.1}
+.price .amt small{display:block;font-size:13.5px;font-weight:500;color:var(--muted);margin-top:6px}
+.price .what{font-size:15px;color:#333;max-width:34ch;line-height:1.7}
+.btn{display:inline-block;background:var(--emerald);color:#fff;font-weight:800;padding:12px 20px;border-radius:10px;font-size:16px;border:0;white-space:nowrap}
+.btn.light{background:#fff;color:var(--emerald)}
+
+section{padding:34px 0;border-top:1px solid var(--line)}
+section:first-of-type{border-top:0}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:12.5px;font-weight:700;color:var(--emerald2);background:var(--okbg);border:1px solid #cdeee0;padding:4px 10px;border-radius:999px;margin-bottom:12px}
+h2{font-size:26px;font-weight:800;margin-bottom:10px}
+h3{font-size:18.5px;font-weight:700;margin:22px 0 6px}
+.lead{font-size:18px;color:#333}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px;margin:16px 0}
+.card{border:1px solid var(--line);border-radius:14px;padding:16px 18px;background:#fff}
+.card h4{font-size:16.5px;font-weight:700;margin:0 0 6px;color:var(--emerald)}
+.card p{margin:0;font-size:15.5px;color:#333;line-height:1.75}
+.check{list-style:none;padding:0;margin:16px 0}
+.check li{position:relative;padding-inline-start:30px;margin:10px 0;font-size:16.5px}
+.check li::before{content:"";position:absolute;inset-inline-start:0;top:7px;width:16px;height:16px;border:2px solid var(--emerald);border-radius:4px}
+.check li b{font-weight:700}
+.note,.warn,.stop,.ok{border-radius:12px;padding:14px 16px;margin:16px 0;font-size:16px;line-height:1.8}
+.note{background:var(--soft);border:1px solid var(--line)}
+.warn{background:var(--warnbg);border:1px solid #f5e0b8}
+.stop{background:var(--stopbg);border:1px solid #f6d3d3}
+.ok{background:var(--okbg);border:1px solid #cdeee0}
+.note b,.warn b,.stop b,.ok b{display:block;margin-bottom:4px}
+table{width:100%;border-collapse:collapse;margin:16px 0;font-size:15.5px}
+th,td{border:1px solid var(--line);padding:10px 12px;text-align:start;vertical-align:top}
+th{background:var(--soft);font-weight:700}
+tbody tr:nth-child(even) td{background:#fbfdfc}
+.steps{counter-reset:s;list-style:none;padding:0;margin:18px 0}
+.steps>li{counter-increment:s;position:relative;padding-inline-start:46px;margin:16px 0}
+.steps>li::before{content:counter(s);position:absolute;inset-inline-start:0;top:2px;width:30px;height:30px;border-radius:50%;background:var(--emerald);color:#fff;font-weight:800;font-size:14px;display:grid;place-items:center}
+.steps>li b{display:block;font-weight:700}
+.small{font-size:14px;color:var(--muted)}
+.sec-head{break-inside:avoid;page-break-inside:avoid;page-break-after:avoid;break-after:avoid}
+.cta{background:linear-gradient(150deg,#065f46,#0b7a5b);color:#fff;border-radius:16px;padding:24px;margin:18px 0}
+.cta h3{color:#fff;margin-top:0;font-size:21px}
+.cta p{color:#d1fae5;margin-bottom:12px}
+.cta .u{display:inline-block;background:#fff;color:var(--emerald);font-weight:800;padding:10px 16px;border-radius:9px;font-size:15.5px;border:0;direction:ltr}
+.footer{background:#04352a;color:#a7f3d0;padding:26px 0;font-size:14px}
+.footer b{color:#fff}
+.footer .wrap{display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between;align-items:center}
+
+@media print{
+  @page{size:A4;margin:14mm 14mm 15mm}
+  body{font-size:11pt;line-height:1.7}
+  .wrap{max-width:none;padding:0}
+  a{color:inherit;border:0}
+  .hero{padding:52mm 0 0;min-height:250mm;display:block;background:#065f46 !important;page-break-after:always;break-after:page}
+  .hero .wrap{width:100%;max-width:100%;padding:0 5mm}
+  .hero h1{font-size:24pt}
+  .hero .sub{font-size:11.6pt}
+  .price{box-shadow:none;border:1px solid #cdeee0;page-break-inside:avoid}
+  section{padding:0;border-top:0;margin:0 0 7mm}
+  section+section{margin-top:0}
+  h2{page-break-after:avoid;break-after:avoid}
+  .eyebrow{page-break-after:avoid;break-after:avoid}
+  h2{font-size:16pt}h3{font-size:12.5pt}
+  table{font-size:9.6pt}
+  .card,.note,.warn,.stop,.ok,.cta,.steps>li{page-break-inside:avoid}
+  .no-print,.footer{display:none}
+  .cta{padding:16px 18px;margin:4mm 0 3mm}
+  h3{margin-top:4mm}
+  section.flow .small{font-size:8.6pt;line-height:1.5}
+  *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="brand"><i>Z</i> ZOPAIR</div>
+    <span class="kicker">خدمة تنفيذ · دفعة واحدة</span>
+    <h1>موقعك جاهز للفهرسة في جوجل — إحنا بنعمل الشغل، وإنت بتستلم تقرير</h1>
+    <p class="sub">تجهيز كامل لـ Search Console: إثبات الملكية، خريطة الموقع، <span dir="ltr">robots.txt</span>، إصلاح اللي بيمنع الفهرسة، وطلب فهرسة الصفحات المهمة. من غير ما تشارك باسورد، ومن غير أي وعد بفهرسة مضمونة.</p>
+    <div class="meta">
+      <span>التنفيذ من ٢ لـ ٤ أيام عمل</span>
+      <span>تقرير بالصور</span>
+      <span>متابعة ٧ أيام</span>
+      <span>مفيش اشتراك شهري</span>
+    </div>
+    <div class="price">
+      <div class="amt">٢٬٠٠٠ جنيه<small>دفعة واحدة للموقع الواحد · الدفع على إنستاباي</small></div>
+      <div class="what">لو معندكش موقع أصلًا: بنجيب لك نطاق واستضافة مجانًا ونجهز صفحة تعريفية تبدأ بيها.</div>
+      <a class="btn" href="mailto:zopairaly@gmail.com?subject=%D8%AE%D8%AF%D9%85%D8%A9%20%D8%AA%D8%AC%D9%87%D9%8A%D8%B2%20%D8%A7%D9%84%D9%81%D9%87%D8%B1%D8%B3%D8%A9">اطلب الخدمة</a>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+
+<section class="flow">
+  <div class="sec-head"><span class="eyebrow">لمين الخدمة دي</span>
+  <h2>الخدمة دي لك لو واحدة من الحالات دي</h2></div>
+  <div class="cards">
+    <div class="card"><h4>موقعك جديد ومش ظاهر خالص</h4><p>عملت الموقع، بعتّه لأصحابك، ومش لاقيه على جوجل. الأغلب إنه لسه مش متسجل في Search Console ولا فيه خريطة موقع.</p></div>
+    <div class="card"><h4>موقعك ظاهر بس صفحات ناقصة</h4><p>الصفحة الرئيسية موجودة، لكن صفحات الخدمات أو المنتجات مش داخلة نتايج البحث، ومش عارف السبب.</p></div>
+    <div class="card"><h4>عندك دومين ومفيش موقع</h4><p>حجزت الاسم ومحتاج تبدأ: استضافة مجانية، صفحة تعريفية بسيطة، وبعدها التسجيل في جوجل.</p></div>
+  </div>
+</section>
+
+<section>
+  <div class="sec-head"><span class="eyebrow">اللي بتاخده</span>
+  <h2>الخدمة بالتفصيل — ٩ حاجات بتتعمل على موقعك</h2></div>
+  <ul class="check">
+    <li><b>إضافة الموقع في Search Console</b> بالنوع الصح (نطاق كامل أو بادئة رابط) — الاختيار الغلط بيلغي كل حاجة بعده.</li>
+    <li><b>إثبات الملكية عبر DNS</b>: سطر TXT واحد على الدومين، من غير ما حد يفتح إيميلك أو لوحة استضافتك.</li>
+    <li><b>خريطة الموقع <span dir="ltr">sitemap.xml</span></b>: بنعملها أو بنصلّح الموجودة، ونتأكد إن كل الروابط المهمة جواها.</li>
+    <li><b>مراجعة <span dir="ltr">robots.txt</span></b>: أسهل سبب بيخلي جوجل تتجاهل موقع كامل، وبيتصلّح في دقايق.</li>
+    <li><b>فحص الصفحات المهمة</b> واحدة واحدة من شاشة الفحص: هل مسموح بالزحف، هل مسموح بالفهرسة، هل الـ canonical بيشاور على الصفحة الصح.</li>
+    <li><b>إصلاح اللي بيمنع الفهرسة</b>: وسم <span dir="ltr">noindex</span> سايب بالغلط، صفحة مكررة، محتوى فاضي، تحويل غلط.</li>
+    <li><b>طلب الفهرسة</b> للصفحات اللي تستاهل، بالترتيب الصح — من غير ما نحرق الحصة اليومية على صفحات مش مهمة.</li>
+    <li><b>تقرير بالصور</b> قبل وبعد: حالة كل صفحة، اللي اتصلّح، واللي محتاج شغل منك (لو فيه).</li>
+    <li><b>متابعة ٧ أيام</b> بعد التسليم: بنشوف النتايج ونقولك الخطوة الجاية.</li>
+  </ul>
+  <div class="note"><b>اللي مش محتاج تجهزه</b>كل الأدوات المستخدمة مجانية: Search Console، خريطة الموقع، فحص الروابط. مفيش أي أداة مدفوعة بتتحسب عليك.</div>
+</section>
+
+<section>
+  <div class="sec-head"><span class="eyebrow">معندكش موقع؟</span>
+  <h2>نبدأ من الصفر: نطاق واستضافة مجانًا</h2></div>
+  <p>لو لسه مفيش موقع، مش محتاج تشتري حاجة عشان نبدأ. بنجيب لك نطاق فرعي مجاني واستضافة مجانية، ونجهز صفحة تعريفية بسيطة (اسم النشاط، الخدمات، ووسيلة تواصل) تبقى نقطة البداية — وبعدها نسجلها في جوجل بنفس الخطوات.</p>
+  <ul>
+    <li><b>الدومين:</b> نطاق فرعي مجاني زي <span dir="ltr">yourname.dpdns.org</span> — بيشتغل عادي وبيتفهرس.</li>
+    <li><b>الاستضافة:</b> استضافة ثابتة مجانية، سريعة وآمنة، من غير سيرفر تديره.</li>
+    <li><b>الصفحة:</b> صفحة واحدة بسيطة تكتب فيها شغلك ووسيلة التواصل، جاهزة للفهرسة من أول يوم.</li>
+  </ul>
+  <p class="small">الدومين المجاني نطاق فرعي مش دومين باسمك (مش <span dir="ltr">yourname.com</span>). لو عايز دومين خاص بيك، بتشتريه بنفسك من أي مسجل، وإحنا بنشتغل عليه عادي.</p>
+</section>
+
+<section>
+  <div class="sec-head"><span class="eyebrow">الصلاحية</span>
+  <h2>إزاي تديني الصلاحية — من غير باسورد</h2></div>
+  <p>مش بطلب منك باسورد الإيميل ولا لوحة الاستضافة. جوجل نفسها بتوفر طريقة أمان: بتضيفني مستخدم على الموقع في Search Console، وتقدر تشيلني في أي وقت.</p>
+  <ol class="steps">
+    <li><b>افتح Search Console وأضفني مستخدم</b>على الموقع: الإعدادات ← المستخدمون والصلاحيات ← إضافة مستخدم، وتكتب إيميلي بصلاحية «كامل».</li>
+    <li><b>لو الملكية لسه مش متأكدة، سطر TXT واحد</b>بنجيبه من عند جوجل، وبيتحط في إعدادات الدومين عندك — سطر واحد وخلاص، من غير أي تغيير في الموقع نفسه.</li>
+    <li><b>بعد التسليم، اشيل الصلاحية بزرار</b>في نفس الشاشة. الشغل بيسيب أثر في حسابك إنت، مش عندي.</li>
+  </ol>
+  <div class="ok"><b>اللي مش بيحصل أبدًا</b>مفيش طلب باسورد، مفيش دخول على إيميلك، ومفيش تغيير في محتوى موقعك من غير موافقتك على كل تعديل مكتوب.</div>
+</section>
+
+<section>
+  <div class="sec-head"><span class="eyebrow">الطلب</span>
+  <h2>إزاي تطلب الخدمة</h2></div>
+  <ol class="steps">
+    <li><b>ابعت رسالة</b>على <span dir="ltr">zopairaly@gmail.com</span> وفيها رابط الموقع، وإيه اللي مزعلك فيه (مش ظاهر؟ صفحات ناقصة؟ لسه بتبدأ؟).</li>
+    <li><b>أرد عليك في نفس اليوم</b>بقولك هل الخدمة تناسب حالتك، واللي هيتعمل بالظبط، والمدة. لو حالتك مش محتاجة الخدمة، بقولك كده ومش باخد منك حاجة.</li>
+    <li><b>بعد الموافقة والدفع</b>الدفع على إنستاباي (InstaPay). بعدها بتبعت الصلاحية زي ما فوق، وببدأ. التسليم تقرير بالصور + متابعة ٧ أيام.</li>
+  </ol>
+  <table>
+    <thead><tr><th>البند</th><th>التفاصيل</th></tr></thead>
+    <tbody>
+      <tr><td>السعر</td><td>٢٬٠٠٠ جنيه للموقع الواحد، دفعة واحدة</td></tr>
+      <tr><td>مدة التنفيذ</td><td>من ٢ لـ ٤ أيام عمل من لحظة استلام الصلاحية</td></tr>
+      <tr><td>المتابعة</td><td>٧ أيام بعد التسليم، وتقرير بالنتايج</td></tr>
+      <tr><td>عدد الصفحات</td><td>حتى ٢٠ صفحة مهمة؛ أكتر من كده بنتفق على رقم قبل البدء</td></tr>
+      <tr><td>الدفع</td><td>إنستاباي (InstaPay) بعد الاتفاق على التفاصيل، ومفيش أي مبلغ غير المتفق عليه</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<section>
+  <div class="sec-head"><span class="eyebrow">الحدود</span>
+  <h2>اللي الخدمة مش بتضمنه</h2></div>
+  <div class="stop"><b>مفيش وعد بفهرسة أو ترتيب</b>الفهرسة والترتيب قرار جوجل مش قرار أي حد بيشتغل في السيو. اللي بنضمنه إن الشغل نفسه يتعمل صح ويتسلّم بتقرير — مش نتيجة معينة في نتايج البحث.</div>
+  <ul>
+    <li>مفيش بيع روابط، ولا ترافيك وهمي، ولا أي حاجة مخالفة لسياسات جوجل.</li>
+    <li>مفيش تصميم موقع كامل أو كتابة محتوى تسويقي — الخدمة تقنية: تجهيز وفهرسة.</li>
+    <li>مفيش ضمان لمكان معين في البحث، ولا مدة معينة لظهور الصفحات.</li>
+  </ul>
+</section>
+
+<section>
+  <div class="sec-head"><span class="eyebrow">الاختيار</span>
+  <h2>الخدمة ولا الدليل؟</h2></div>
+  <table>
+    <thead><tr><th></th><th>خدمة التنفيذ</th><th>الدليل الرقمي</th></tr></thead>
+    <tbody>
+      <tr><td>مين بينفّذ</td><td>إحنا</td><td>إنت، بخطوات مصورة</td></tr>
+      <tr><td>السعر</td><td>٢٬٠٠٠ جنيه</td><td>٢٠ دولار</td></tr>
+      <tr><td>الوقت اللي بياخده منك</td><td>رسالة + إضافة صلاحية</td><td>ساعة تقريبًا للقراءة والتنفيذ</td></tr>
+      <tr><td>مناسب لو</td><td>مش فاضي للموضوع، أو جرّبت ومش عارف إيه المشكلة</td><td>بتحب تعمل الحاجة بنفسك وتتعلمها مرة واحدة</td></tr>
+    </tbody>
+  </table>
+  <p class="small">الدليل بيشرح نفس الخطوات بالتفصيل، وفيه صور من حساب Search Console حقيقي.</p>
+</section>
+
+<section>
+  <div class="sec-head"><span class="eyebrow">أسئلة</span>
+  <h2>أسئلة بتتكرر</h2></div>
+  <h3>هل الخدمة بتضمن إن موقعي يظهر في جوجل؟</h3>
+  <p>لا، ومحدش يقدر يضمن ده. اللي بنعمله إننا نشيل كل العوائق اللي تحت إيدنا ونسجل الموقع صح ونطلب الفهرسة — وده اللي بيخلي الفهرسة ممكنة. بعد كده القرار لجوجل.</p>
+  <h3>محتاج أديك باسورد الإيميل أو الاستضافة؟</h3>
+  <p>لا. صلاحية مستخدم في Search Console + سطر TXT واحد على الدومين، وبس. وتقدر تشيل الصلاحية في أي وقت.</p>
+  <h3>موقعي على ووردبريس أو شوبيفاي أو جوجل سايتس — ينفع؟</h3>
+  <p>ينفع. الخطوات مش بتعتمد على منصة معينة، لأنها بتتعمل من Search Console وعند مسجل الدومين.</p>
+  <h3>لو الصفحات مش اتفهرست بعد المتابعة؟</h3>
+  <p>بقولك الأسباب بالظبط وإيه اللي محتاج شغل زيادة. أي شغل إضافي بتوافق على تفاصيله وسعره قبل ما يبدأ.</p>
+</section>
+
+<section class="flow">
+  <div class="cta">
+    <h3>ابدأ برسالة واحدة</h3>
+    <p>ابعت رابط موقعك وإيه اللي مزعلك فيه، وأنا أرد عليك في نفس اليوم باللي هيتعمل والمدة.</p>
+    <a class="u" href="mailto:zopairaly@gmail.com">zopairaly@gmail.com</a>
+  </div>
+  <p class="small">خدمة مستقلة: Google وSearch Console أسماء تجارية ملك أصحابها، ومفيش وعد بفهرسة أو ترتيب مضمون.</p>
+</section>
+
+</main>
+
+<footer class="footer">
+  <div class="wrap">
+    <div><b>Zopair</b> — أدوات وخدمات رقمية، دفعة واحدة.</div>
+    <div dir="ltr">zopairaly@gmail.com</div>
+  </div>
+</footer>
+
+</body>
+</html>

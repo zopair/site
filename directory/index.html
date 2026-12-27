@@ -145,6 +145,9 @@ input:focus,select:focus,textarea:focus{outline:none;border-color:var(--ink);box
 .confirm h3{margin:0 0 8px;font-size:1.24rem;font-weight:900}
 .confirm p{margin:0 auto;max-width:34ch;color:var(--body);font-size:.9rem;font-weight:600}
 .confirm .btn{margin-top:16px;width:100%}
+.confirm .req{display:flex;flex-direction:column;gap:4px;align-items:center;margin-top:16px;background:var(--lime-tint);border:1px solid var(--lime);border-radius:var(--r);padding:12px 14px}
+.confirm .req-lbl{font-size:.78rem;font-weight:800;color:#3d4a00}
+.confirm .req-code{font-size:1.06rem;font-weight:900;letter-spacing:.06em;color:var(--ink);direction:ltr;unicode-bidi:isolate}
 .modal{position:fixed;inset:0;background:rgba(20,20,20,.55);display:none;align-items:flex-end;justify-content:center;z-index:60;padding:0}
 .modal.show{display:flex}
 .modal-box{background:var(--surface);width:100%;max-width:560px;border-radius:26px 26px 0 0;padding:14px 16px 18px;max-height:88vh;overflow:auto}
@@ -260,6 +263,11 @@ footer a{color:var(--ink);font-weight:900}
       <div class="tick" aria-hidden="true"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="m5 13 4 4L19 7"/></svg></div>
       <h3>تم استلام طلبك</h3>
       <p>طلبك اتحفظ وهيتراجع، ومش هيظهر على الموقع غير بعد الموافقة.</p>
+      <div class="req">
+        <span class="req-lbl">رقم طلبك</span>
+        <strong class="req-code" id="confirm-code">—</strong>
+      </div>
+      <a class="btn btn-wa" id="confirm-wa" href="#" target="_blank" rel="noopener" hidden>ابعت رقم الطلب على واتساب</a>
       <a class="btn btn-ghost" href="#home">رجوع للدليل</a>
     </div>
   </section>
@@ -458,6 +466,11 @@ $("reg-form").onsubmit=async e=>{
     const res=await fetch(ENDPOINT,{method:"POST",headers:{"Content-Type":"text/plain;charset=UTF-8"},body:JSON.stringify({action:"submit",consent:true,name:name,service:code,area:area,phone:phone,note:parts.join(" | ").slice(0,180),hp:$("r-hp").value})});
     const d=await res.json();
     if(!d.ok)throw Error(d.error||"");
+    const reqId=String(d.id||"").trim();
+    $("confirm-code").textContent=reqId||"—";
+    const waBtn=$("confirm-wa");
+    if(reqId){waBtn.hidden=false;waBtn.href="https://wa.me/201278310493?text="+encodeURIComponent("رقم الطلب: "+reqId+"\nالاسم: "+name)}
+    else{waBtn.hidden=true}
     location.hash="#confirm";
   }catch(err){
     st.classList.add("err");
